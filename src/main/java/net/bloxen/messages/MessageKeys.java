@@ -41,7 +41,42 @@ public final class MessageKeys {
     public static final String MESSAGING_IGNORE_LIST_EMPTY = "core.messaging.ignore-list-empty";
 
     // --- punishments ---
+    public static final String PUNISH_BAN_SCREEN = "core.punishments.ban-screen";
+    public static final String PUNISH_KICK_SCREEN = "core.punishments.kick-screen";
     public static final String PUNISH_MUTE_NOTIFY = "core.punishments.mute-notify";
+    public static final String PUNISH_UNMUTE_NOTIFY = "core.punishments.unmute-notify";
+    public static final String PUNISH_WARN_NOTIFY = "core.punishments.warn-notify";
+    public static final String PUNISH_BROADCAST_BAN = "core.punishments.broadcast-ban";
+    public static final String PUNISH_BROADCAST_MUTE = "core.punishments.broadcast-mute";
+    public static final String PUNISH_BROADCAST_KICK = "core.punishments.broadcast-kick";
+    public static final String PUNISH_BROADCAST_WARN = "core.punishments.broadcast-warn";
+    public static final String PUNISH_BROADCAST_UNBAN = "core.punishments.broadcast-unban";
+    public static final String PUNISH_BROADCAST_UNMUTE = "core.punishments.broadcast-unmute";
+    public static final String PUNISH_TARGET_NOT_FOUND = "core.punishments.target-not-found";
+    public static final String PUNISH_ALREADY_BANNED = "core.punishments.already-banned";
+    public static final String PUNISH_NOT_BANNED = "core.punishments.not-banned";
+    public static final String PUNISH_ALREADY_MUTED = "core.punishments.already-muted";
+    public static final String PUNISH_NOT_MUTED = "core.punishments.not-muted";
+    public static final String PUNISH_EXEMPT_MSG = "core.punishments.exempt";
+    public static final String PUNISH_BAD_DURATION = "core.punishments.bad-duration";
+    public static final String PUNISH_NO_IP = "core.punishments.no-ip";
+    public static final String PUNISH_IP_TRACKING_DISABLED = "core.punishments.ip-tracking-disabled";
+    public static final String PUNISH_IP_HISTORY_HEADER = "core.punishments.ip-history-header";
+    public static final String PUNISH_DUPEIP_HEADER = "core.punishments.dupeip-header";
+    public static final String PUNISH_CONFIRM = "core.punishments.confirm";
+    public static final String PUNISH_ERROR_GENERIC = "core.punishments.error-generic";
+    public static final String PUNISH_APPLY_FAILED = "core.punishments.apply-failed";
+    public static final String PUNISH_REVOKE_FAILED = "core.punishments.revoke-failed";
+    public static final String PUNISH_IPBAN_FAILED = "core.punishments.ipban-failed";
+    public static final String PUNISH_HISTORY_HEADER = "core.punishments.history-header";
+    public static final String PUNISH_HISTORY_EMPTY = "core.punishments.history-empty";
+    public static final String PUNISH_HISTORY_ENTRY = "core.punishments.history-entry";
+    public static final String PUNISH_HISTORY_STATUS_ACTIVE = "core.punishments.history-status-active";
+    public static final String PUNISH_HISTORY_STATUS_INACTIVE = "core.punishments.history-status-inactive";
+    public static final String PUNISH_IP_HISTORY_ENTRY = "core.punishments.ip-history-entry";
+    public static final String PUNISH_DUPEIP_ENTRY = "core.punishments.dupeip-entry";
+    public static final String PUNISH_DUPEIP_STATUS_ONLINE = "core.punishments.dupeip-status-online";
+    public static final String PUNISH_DUPEIP_STATUS_OFFLINE = "core.punishments.dupeip-status-offline";
 
     // --- maintenance ---
     public static final String MAINTENANCE_KICK = "core.maintenance.kick";

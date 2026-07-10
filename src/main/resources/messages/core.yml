@@ -48,8 +48,50 @@ core:
     ignore-list-empty: "<gray>You aren't ignoring anyone.</gray>"
 
   punishments:
-    # Placeholders: <reason>, <duration>
-    mute-notify: "<prefix><red>You have been muted.</red> <gray>Reason:</gray> <white><reason></white> <gray>Duration:</gray> <white><duration></white>"
+    # Disconnect screens — no prefix. <reason>, <expires>, <duration>
+    ban-screen: "<red><bold>You are banned from the network</bold></red><newline><newline><gray>Reason:</gray> <white><reason></white><newline><gray>Expires:</gray> <white><expires></white>"
+    kick-screen: "<red><bold>You were kicked</bold></red><newline><newline><gray>Reason:</gray> <white><reason></white>"
+    # In-game notices to the target — no prefix. <reason>, <duration>
+    mute-notify: "<red>You have been muted.</red> <gray>Reason:</gray> <white><reason></white> <gray>(<duration>)</gray>"
+    unmute-notify: "<green>You have been unmuted.</green>"
+    warn-notify: "<yellow><bold>Warning:</bold></yellow> <white><reason></white>"
+    # Staff broadcasts — no prefix. <actor>, <target>, <reason>, <duration>
+    broadcast-ban: "<red><actor> banned <target></red> <gray>(<duration>)</gray> <dark_gray>-</dark_gray> <gray><reason></gray>"
+    broadcast-mute: "<gold><actor> muted <target></gold> <gray>(<duration>)</gray> <dark_gray>-</dark_gray> <gray><reason></gray>"
+    broadcast-kick: "<yellow><actor> kicked <target></yellow> <dark_gray>-</dark_gray> <gray><reason></gray>"
+    broadcast-warn: "<yellow><actor> warned <target></yellow> <dark_gray>-</dark_gray> <gray><reason></gray>"
+    broadcast-unban: "<green><actor> unbanned <target></green>"
+    broadcast-unmute: "<green><actor> unmuted <target></green>"
+    # Command feedback — with prefix. <target>, <count>
+    target-not-found: "<prefix><red>Player <white><target></white> has never joined the network.</red>"
+    already-banned: "<prefix><red><white><target></white> is already banned.</red>"
+    not-banned: "<prefix><red><white><target></white> is not banned.</red>"
+    already-muted: "<prefix><red><white><target></white> is already muted.</red>"
+    not-muted: "<prefix><red><white><target></white> is not muted.</red>"
+    exempt: "<prefix><red><white><target></white> cannot be punished.</red>"
+    bad-duration: "<prefix><red>Invalid duration. Use e.g. 7d, 12h, 30m, or 'perm'.</red>"
+    no-ip: "<prefix><red>No known IP for <white><target></white> — they must have joined at least once.</red>"
+    ip-tracking-disabled: "<prefix><red>IP tracking is disabled (set track-ips: true in punishments.yml).</red>"
+    ip-history-header: "<prefix><gold>IP history for <white><target></white> <gray>(<count>)</gray></gold>"
+    dupeip-header: "<prefix><gold>Accounts sharing an IP with <white><target></white> <gray>(<count>)</gray></gold>"
+    # <verb>, <target>
+    confirm: "<prefix><green><verb> <white><target></white>.</green>"
+    error-generic: "<red>Something went wrong, try again.</red>"
+    apply-failed: "<red>Could not apply the punishment, try again.</red>"
+    revoke-failed: "<red>Could not lift the punishment, try again.</red>"
+    ipban-failed: "<red>Could not apply the IP ban, try again.</red>"
+    # /history — header with prefix, entries without. <target>,<count> / <type>,<actor>,<status>,<expiry>,<reason>
+    history-header: "<prefix><gold>History for <white><target></white> <gray>(<count>)</gray></gold>"
+    history-empty: "<gray>(no punishments)</gray>"
+    history-entry: "<gray><white><type></white> by <white><actor></white> <dark_gray>[</dark_gray><status><dark_gray>]</dark_gray> <dark_gray>·</dark_gray> <yellow><expiry></yellow> <dark_gray>·</dark_gray> <reason></gray>"
+    history-status-active: "<green>active</green>"
+    history-status-inactive: "<dark_gray>inactive</dark_gray>"
+    # <ip>, <seen>
+    ip-history-entry: "<gray><white><ip></white> <dark_gray>·</dark_gray> <yellow><seen></yellow></gray>"
+    # <name>, <status>
+    dupeip-entry: "<gray><white><name></white> <dark_gray>[</dark_gray><status><dark_gray>]</dark_gray></gray>"
+    dupeip-status-online: "<green>online</green>"
+    dupeip-status-offline: "<dark_gray>offline</dark_gray>"
 
   maintenance:
     # The login-deny / kick screen — no <prefix>. (migrated from maintenance.yml)
