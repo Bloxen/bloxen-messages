@@ -195,6 +195,48 @@ core:
     lock-status-locked: "<prefix><yellow>Global chat is currently <red>locked</red>.</yellow>"
     lock-status-unlocked: "<prefix><yellow>Global chat is currently <green>open</green>.</yellow>"
 
+  economy:
+    # <amount>, <target>, <sender>, <balance>, <rank>, <player> vary per line.
+    balance-self: "<prefix><gray>Your balance:</gray> <gold><amount></gold>"
+    balance-other: "<prefix><gray><target>'s balance:</gray> <gold><amount></gold>"
+    pay-sent: "<prefix><green>You sent <gold><amount></gold> to <white><target></white>.</green>"
+    pay-received: "<prefix><green>You received <gold><amount></gold> from <white><sender></white>.</green>"
+    pay-disabled: "<prefix><red>Player-to-player payments are disabled.</red>"
+    pay-insufficient: "<prefix><red>You don't have <gold><amount></gold> to send.</red>"
+    pay-self: "<prefix><red>You can't pay yourself.</red>"
+    pay-too-little: "<prefix><red>The minimum you can pay is <gold><amount></gold>.</red>"
+    pay-too-much: "<prefix><red>The most you can pay at once is <gold><amount></gold>.</red>"
+    pay-failed: "<red>Payment failed, try again.</red>"
+    admin-gave: "<prefix><green>Gave <gold><amount></gold> to <white><target></white> <gray>(now <balance>)</gray>.</green>"
+    admin-took: "<prefix><green>Took <gold><amount></gold> from <white><target></white> <gray>(now <balance>)</gray>.</green>"
+    admin-set: "<prefix><green>Set <white><target></white>'s balance to <gold><amount></gold>.</green>"
+    admin-take-insufficient: "<prefix><red><white><target></white> only has <gold><balance></gold>.</red>"
+    top-header: "<prefix><gold><bold>Top Blox</bold></gold>"
+    top-line: "<gray>#<rank> <white><player></white> <dark_gray>-</dark_gray> <gold><amount></gold></gray>"
+    top-empty: "<gray>Nobody has any Blox yet.</gray>"
+    target-not-found: "<prefix><red>Player <white><target></white> has never joined the network.</red>"
+    bad-amount: "<prefix><red>Enter a whole number greater than zero.</red>"
+    players-only: "<prefix><red>Only players can check their own balance — specify a name.</red>"
+    no-permission-others: "<prefix><red>You can't view other players' balances.</red>"
+    # <action>
+    command-failed: "<red>Something went wrong (<action>), try again.</red>"
+
+  linking:
+    # <discord>, <code>, <minutes>, <seconds> vary per line.
+    already-linked: "<prefix><red>Your account is already linked to Discord id <discord>.</red>"
+    code-generated: "<prefix><green>Your Discord link code is <bold><code></bold>.</green> <gray>Run <white>/link <code></white> in Discord within <minutes> minutes.</gray>"
+    link-success: "<prefix><green>Your account is now linked to Discord!</green>"
+    unlinked: "<prefix><yellow>Your Discord link has been removed.</yellow>"
+    not-linked: "<prefix><red>Your account is not linked to Discord.</red>"
+    cooldown: "<prefix><red>Slow down — you can request a new link code once every <seconds>s.</red>"
+    players-only-link: "<red>Only players can link.</red>"
+    players-only-unlink: "<red>Only players can unlink.</red>"
+    unavailable: "<red>Linking is temporarily unavailable (Redis offline).</red>"
+    failed: "<red>Linking failed, try again later.</red>"
+    code-failed: "<red>Could not generate a link code, try again.</red>"
+    unlink-failed: "<red>Could not unlink, try again.</red>"
+    unlink-failed-generic: "<red>Unlink failed, try again later.</red>"
+
   tags:
     players-only: "<red>Only players can use tags.</red>"
     # <tag> (component) — shown with prefix

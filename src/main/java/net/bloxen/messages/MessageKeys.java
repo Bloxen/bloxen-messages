@@ -144,6 +144,45 @@ public final class MessageKeys {
     public static final String FRIENDS_REQUESTS_EMPTY = "core.friends.requests-empty";
     public static final String FRIENDS_PLAYERS_ONLY = "core.friends.players-only";
 
+    // --- linking ---
+    public static final String LINK_ALREADY_LINKED = "core.linking.already-linked";
+    public static final String LINK_CODE_GENERATED = "core.linking.code-generated";
+    public static final String LINK_LINK_SUCCESS = "core.linking.link-success";
+    public static final String LINK_UNLINKED = "core.linking.unlinked";
+    public static final String LINK_NOT_LINKED = "core.linking.not-linked";
+    public static final String LINK_COOLDOWN = "core.linking.cooldown";
+    public static final String LINK_PLAYERS_ONLY_LINK = "core.linking.players-only-link";
+    public static final String LINK_PLAYERS_ONLY_UNLINK = "core.linking.players-only-unlink";
+    public static final String LINK_UNAVAILABLE = "core.linking.unavailable";
+    public static final String LINK_FAILED = "core.linking.failed";
+    public static final String LINK_CODE_FAILED = "core.linking.code-failed";
+    public static final String LINK_UNLINK_FAILED = "core.linking.unlink-failed";
+    public static final String LINK_UNLINK_FAILED_GENERIC = "core.linking.unlink-failed-generic";
+
+    // --- economy ---
+    public static final String ECON_BALANCE_SELF = "core.economy.balance-self";
+    public static final String ECON_BALANCE_OTHER = "core.economy.balance-other";
+    public static final String ECON_PAY_SENT = "core.economy.pay-sent";
+    public static final String ECON_PAY_RECEIVED = "core.economy.pay-received";
+    public static final String ECON_PAY_DISABLED = "core.economy.pay-disabled";
+    public static final String ECON_PAY_INSUFFICIENT = "core.economy.pay-insufficient";
+    public static final String ECON_PAY_SELF = "core.economy.pay-self";
+    public static final String ECON_PAY_TOO_LITTLE = "core.economy.pay-too-little";
+    public static final String ECON_PAY_TOO_MUCH = "core.economy.pay-too-much";
+    public static final String ECON_PAY_FAILED = "core.economy.pay-failed";
+    public static final String ECON_ADMIN_GAVE = "core.economy.admin-gave";
+    public static final String ECON_ADMIN_TOOK = "core.economy.admin-took";
+    public static final String ECON_ADMIN_SET = "core.economy.admin-set";
+    public static final String ECON_ADMIN_TAKE_INSUFFICIENT = "core.economy.admin-take-insufficient";
+    public static final String ECON_TOP_HEADER = "core.economy.top-header";
+    public static final String ECON_TOP_LINE = "core.economy.top-line";
+    public static final String ECON_TOP_EMPTY = "core.economy.top-empty";
+    public static final String ECON_TARGET_NOT_FOUND = "core.economy.target-not-found";
+    public static final String ECON_BAD_AMOUNT = "core.economy.bad-amount";
+    public static final String ECON_PLAYERS_ONLY = "core.economy.players-only";
+    public static final String ECON_NO_PERMISSION_OTHERS = "core.economy.no-permission-others";
+    public static final String ECON_COMMAND_FAILED = "core.economy.command-failed";
+
     // --- global chat ---
     public static final String GLOBALCHAT_FORMAT = "core.globalchat.format";
     public static final String GLOBALCHAT_PLAYERS_ONLY = "core.globalchat.players-only";
