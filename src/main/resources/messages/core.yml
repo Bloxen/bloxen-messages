@@ -23,8 +23,29 @@ core:
     players-only: "<red>Only players can use staff chat.</red>"
 
   messaging:
-    # (migrated from messaging.yml — the mute gate added in this sprint)
+    # Private messages (/msg, /r, /msgtoggle, /ignore). Placeholders noted per line.
     muted: "<prefix><red>You are muted and can't send private messages.</red>"
+    players-only: "<red>Only players can use that command.</red>"
+    # <sender>, <target>, <message>
+    to-sender: "<gray>You <dark_gray>→</dark_gray> <white><target></white><dark_gray>:</dark_gray> <gray><message></gray>"
+    to-receiver: "<white><sender></white> <dark_gray>→</dark_gray> <gray>you<dark_gray>:</dark_gray> <gray><message></gray>"
+    # <target>
+    target-offline: "<prefix><red><target> is not online.</red>"
+    cannot-message-self: "<prefix><red>You can't message yourself.</red>"
+    no-reply-target: "<prefix><red>You have no one to reply to.</red>"
+    target-messages-off: "<prefix><red><target> has private messages turned off.</red>"
+    toggled-on: "<prefix><green>Private messages enabled.</green>"
+    toggled-off: "<prefix><yellow>Private messages disabled — you won't receive DMs.</yellow>"
+    # <player>
+    ignore-added: "<prefix><green>You are now ignoring <white><player></white>.</green>"
+    ignore-already: "<prefix><yellow>You are already ignoring <white><player></white>.</yellow>"
+    ignore-removed: "<prefix><green>You are no longer ignoring <white><player></white>.</green>"
+    ignore-not-ignored: "<prefix><red>You aren't ignoring <white><player></white>.</red>"
+    ignore-self: "<prefix><red>You can't ignore yourself.</red>"
+    # <count> / <player>
+    ignore-list-header: "<gold><bold>Ignored</bold></gold> <gray>(<count>)</gray>"
+    ignore-list-entry: " <gray>• <white><player></white></gray>"
+    ignore-list-empty: "<gray>You aren't ignoring anyone.</gray>"
 
   punishments:
     # Placeholders: <reason>, <duration>
@@ -38,3 +59,41 @@ core:
     status-on: "<prefix><gray>Maintenance is currently <red>ON</red>.</gray>"
     status-off: "<prefix><gray>Maintenance is currently <green>OFF</green>.</gray>"
     save-failed: "<red>Warning: the change was applied, but failed to save — it may revert on the next restart. Consider retrying.</red>"
+
+  alerts:
+    # Placeholders: <message>, <sender>
+    format: "<gradient:#ff5e5e:#ffb86b><bold>ALERT</bold></gradient> <dark_gray>»</dark_gray> <white><message></white>"
+
+  clearchat:
+    # Placeholder: <actor>
+    cleared: "<prefix><yellow>Chat was cleared by <white><actor></white>.</yellow>"
+
+  motd:
+    # Server-list MOTD lines — no <prefix>, no placeholders.
+    line1: "<gradient:#5e9bff:#a86bff><bold>Bloxen Network</bold></gradient>"
+    line2: "<gray>Welcome back — <white>/g</white> to chat network-wide!</gray>"
+    maintenance-line1: "<gradient:#ff5e5e:#ffb86b><bold>Bloxen Network</bold></gradient>"
+    maintenance-line2: "<red>⚠ Under maintenance — back soon.</red>"
+
+  joinleave:
+    # Placeholder: <player>
+    join: "<dark_gray>[<green>+</green>]</dark_gray> <gray><white><player></white> joined.</gray>"
+    quit: "<dark_gray>[<red>-</red>]</dark_gray> <gray><white><player></white> left.</gray>"
+    first-join: "<gold>✦ Please welcome <white><player></white> to the network for the first time!</gold>"
+
+  mail:
+    players-only: "<red>Only players can use mail.</red>"
+    sent: "<prefix><green>Mail sent to <white><target></white>.</green>"
+    target-offline: "<prefix><red>No player named <white><target></white> was found.</red>"
+    cannot-mail-self: "<prefix><red>You can't mail yourself.</red>"
+    empty: "<prefix><red>You can't send an empty mail.</red>"
+    too-long: "<prefix><red>Your mail is too long (max <max> characters).</red>"
+    muted: "<prefix><red>You are muted and can't send mail.</red>"
+    inbox-empty: "<prefix><gray>Your mailbox is empty.</gray>"
+    # <count> — no prefix (header/entry are printed directly)
+    inbox-header: "<gold>── Mailbox (<count>) ──</gold>"
+    # <sender>, <message>, <ago>
+    inbox-entry: "<gray>[<white><sender></white>]</gray> <white><message></white> <dark_gray>(<ago> ago)</dark_gray>"
+    cleared: "<prefix><yellow>Cleared <white><count></white> mail(s).</yellow>"
+    new-mail: "<prefix><gold>✉ New mail from <white><sender></white>! Use <yellow>/mail read</yellow>.</gold>"
+    unread-on-join: "<prefix><gold>✉ You have <white><count></white> unread mail. Use <yellow>/mail read</yellow>.</gold>"
