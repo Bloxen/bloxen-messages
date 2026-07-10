@@ -302,7 +302,7 @@ core:
     on-server: "<prefix><gray><white><player></white> is on <green><server></green>.</gray>"
 
   queue:
-    # <type>, <pos>, <size>, <server>, <servers>
+    # <type>, <pos>, <size>, <server>, <servers>, <dots>
     joined: "<prefix><green>Queued for <white><type></white> — position <white><pos></white>.</green>"
     already-queued: "<prefix><yellow>Already queued for <white><type></white> (position <pos>). Use /queue leave first.</yellow>"
     left: "<prefix><yellow>You left the queue.</yellow>"
@@ -313,6 +313,10 @@ core:
     list-header: "<prefix><gold>Queues:</gold>"
     list-line: "<prefix><gray> - <white><type></white>: <yellow><size></yellow> waiting, <green><servers></green> server(s) ready</gray>"
     list-empty: "<prefix><gray>No active queues.</gray>"
+    # Live action-bar shown while waiting (no <prefix> — action bars are compact). <dots> animates during cold-start.
+    actionbar:
+      starting: "<gray>Starting a <white><type></white> server for you<yellow><dots></yellow> <dark_gray>(#<pos>/<size>)</dark_gray>"
+      waiting: "<gray>In queue for <white><type></white> <dark_gray>—</dark_gray> position <yellow><pos></yellow><gray>/<size></gray>"
 
   send:
     server-players-only: "<red>Only players can use /server.</red>"

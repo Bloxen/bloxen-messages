@@ -273,6 +273,8 @@ public final class MessageKeys {
     public static final String QUEUE_LIST_HEADER = "core.queue.list-header";
     public static final String QUEUE_LIST_LINE = "core.queue.list-line";
     public static final String QUEUE_LIST_EMPTY = "core.queue.list-empty";
+    public static final String QUEUE_ACTIONBAR_STARTING = "core.queue.actionbar.starting";
+    public static final String QUEUE_ACTIONBAR_WAITING = "core.queue.actionbar.waiting";
 
     // --- send commands ---
     public static final String SEND_SERVER_PLAYERS_ONLY = "core.send.server-players-only";
