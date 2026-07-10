@@ -353,6 +353,21 @@ core:
     none: "<red>You have no recent match to rejoin.</red>"
     unavailable: "<red>Your previous match is no longer available.</red>"
 
+  progression:
+    # <player>, <level>, <next>, <into>, <need>, <stat>, <value>, <rank>, <count>, <board>
+    level: "<prefix><gray>You're network level <yellow><level></yellow> <dark_gray>·</dark_gray> <white><into></white><gray>/<need> XP to level <white><next></white></gray>"
+    level-other: "<prefix><aqua><player></aqua> <gray>is network level <yellow><level></yellow>.</gray>"
+    level-up: "<prefix><green><bold>Level up!</bold></green> <gray>You're now network level <yellow><level></yellow>.</gray>"
+    stats-header: "<prefix><gold>Stats <dark_gray>—</dark_gray> <white><player></white></gold>"
+    stats-entry: "<gray> <dark_gray>•</dark_gray> <white><stat></white><gray>:</gray> <yellow><value></yellow>"
+    stats-empty: "<prefix><gray><white><player></white> has no tracked stats yet.</gray>"
+    lb-header: "<prefix><gold>Top <count> <dark_gray>—</dark_gray> <white><board></white></gold>"
+    lb-entry: "<gray> <yellow><rank>.</yellow> <white><player></white> <dark_gray>—</dark_gray> <aqua><value></aqua>"
+    lb-empty: "<prefix><gray>No leaderboard data for <white><board></white> yet.</gray>"
+    unknown-board: "<prefix><red>Unknown leaderboard: <white><board></white></red>"
+    players-only: "<red>Only players can do that.</red>"
+    player-not-found: "<prefix><red>No data for <white><player></white>.</red>"
+
   announcements:
     toggled-on: "<prefix><green>You'll now see announcements.</green>"
     toggled-off: "<prefix><yellow>You'll no longer see announcements.</yellow>"

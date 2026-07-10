@@ -305,6 +305,20 @@ public final class MessageKeys {
     public static final String REJOIN_NONE = "core.rejoin.none";
     public static final String REJOIN_UNAVAILABLE = "core.rejoin.unavailable";
 
+    // --- progression ---
+    public static final String PROGRESSION_LEVEL = "core.progression.level";
+    public static final String PROGRESSION_LEVEL_OTHER = "core.progression.level-other";
+    public static final String PROGRESSION_LEVEL_UP = "core.progression.level-up";
+    public static final String PROGRESSION_STATS_HEADER = "core.progression.stats-header";
+    public static final String PROGRESSION_STATS_ENTRY = "core.progression.stats-entry";
+    public static final String PROGRESSION_STATS_EMPTY = "core.progression.stats-empty";
+    public static final String PROGRESSION_LB_HEADER = "core.progression.lb-header";
+    public static final String PROGRESSION_LB_ENTRY = "core.progression.lb-entry";
+    public static final String PROGRESSION_LB_EMPTY = "core.progression.lb-empty";
+    public static final String PROGRESSION_UNKNOWN_BOARD = "core.progression.unknown-board";
+    public static final String PROGRESSION_PLAYERS_ONLY = "core.progression.players-only";
+    public static final String PROGRESSION_PLAYER_NOT_FOUND = "core.progression.player-not-found";
+
     // --- announcements ---
     public static final String ANNOUNCEMENTS_TOGGLED_ON = "core.announcements.toggled-on";
     public static final String ANNOUNCEMENTS_TOGGLED_OFF = "core.announcements.toggled-off";
