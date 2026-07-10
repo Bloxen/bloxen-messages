@@ -25,4 +25,12 @@ public final class MessageKeys {
 
     // --- punishments ---
     public static final String PUNISH_MUTE_NOTIFY = "core.punishments.mute-notify";
+
+    // --- maintenance ---
+    public static final String MAINTENANCE_KICK = "core.maintenance.kick";
+    public static final String MAINTENANCE_ENABLED = "core.maintenance.enabled";
+    public static final String MAINTENANCE_DISABLED = "core.maintenance.disabled";
+    public static final String MAINTENANCE_STATUS_ON = "core.maintenance.status-on";
+    public static final String MAINTENANCE_STATUS_OFF = "core.maintenance.status-off";
+    public static final String MAINTENANCE_SAVE_FAILED = "core.maintenance.save-failed";
 }

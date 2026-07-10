@@ -29,3 +29,12 @@ core:
   punishments:
     # Placeholders: <reason>, <duration>
     mute-notify: "<prefix><red>You have been muted.</red> <gray>Reason:</gray> <white><reason></white> <gray>Duration:</gray> <white><duration></white>"
+
+  maintenance:
+    # The login-deny / kick screen — no <prefix>. (migrated from maintenance.yml)
+    kick: "<red><bold>Maintenance</bold></red><newline><gray>The network is currently under maintenance. Please try again later.</gray>"
+    enabled: "<prefix><green>Maintenance mode <bold>enabled</bold>.</green>"
+    disabled: "<prefix><yellow>Maintenance mode <bold>disabled</bold>.</yellow>"
+    status-on: "<prefix><gray>Maintenance is currently <red>ON</red>.</gray>"
+    status-off: "<prefix><gray>Maintenance is currently <green>OFF</green>.</gray>"
+    save-failed: "<red>Warning: the change was applied, but failed to save — it may revert on the next restart. Consider retrying.</red>"
