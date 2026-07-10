@@ -1,0 +1,5 @@
+# Build on JDK 21 so the Gradle Java-21 toolchain resolves on JitPack's builders.
+jdk:
+  - openjdk21
+install:
+  - ./gradlew build publishToMavenLocal -x test
