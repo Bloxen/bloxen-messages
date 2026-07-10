@@ -237,6 +237,53 @@ core:
     unlink-failed: "<red>Could not unlink, try again.</red>"
     unlink-failed-generic: "<red>Unlink failed, try again later.</red>"
 
+  chatmute:
+    # <actor>
+    muted-by-staff: "<prefix><red>Chat has been muted by <white><actor></white>.</red>"
+    unmuted-by-staff: "<prefix><green>Chat has been unmuted by <white><actor></white>.</green>"
+
+  chattoggle:
+    hidden: "<prefix><yellow>Chat hidden. Use <white>/togglechat</white> to show it again.</yellow>"
+    shown: "<prefix><green>Chat shown.</green>"
+    players-only: "<red>Only players can toggle chat.</red>"
+
+  socialspy:
+    # No prefix. <sender>, <target>, <message>
+    format: "<dark_gray>[<gray>SPY</gray>] <white><sender></white> <dark_gray>→</dark_gray> <white><target></white><dark_gray>:</dark_gray> <gray><message></gray>"
+    toggled-on: "<green>Social spy enabled — you'll see private messages.</green>"
+    toggled-off: "<yellow>Social spy disabled.</yellow>"
+    players-only: "<red>Only players can toggle social spy.</red>"
+
+  vanish:
+    vanished-on: "<prefix><gray>You are now <white>vanished</white> — hidden from player lists.</gray>"
+    vanished-off: "<prefix><gray>You are no longer vanished.</gray>"
+    not-staff: "<prefix><red>Vanish is only available to staff.</red>"
+    players-only: "<red>Only players can vanish.</red>"
+
+  freeze:
+    # <target>
+    froze: "<prefix><green>Froze <white><target></white>.</green>"
+    unfroze: "<prefix><yellow>Unfroze <white><target></white>.</yellow>"
+    not-online: "<prefix><red><white><target></white> isn't online.</red>"
+
+  staffmode:
+    enabled: "<prefix><green>Staff mode enabled.</green>"
+    disabled: "<prefix><yellow>Staff mode disabled.</yellow>"
+    players-only: "<red>Only players can use staff mode.</red>"
+
+  notes:
+    # <target>, <max>, <id>, <author>, <note>, <ago>, <count> vary per line.
+    added: "<prefix><green>Note added for <white><target></white>.</green>"
+    target-offline: "<prefix><red>No player named <white><target></white> was found.</red>"
+    empty: "<prefix><red>Your note can't be empty.</red>"
+    too-long: "<prefix><red>That note is too long (max <max> characters).</red>"
+    no-notes: "<prefix><gray><white><target></white> has no notes.</gray>"
+    header: "<gold>── Notes on <target> (<count>) ──</gold>"
+    entry: "<gray>#<id> <yellow><author></yellow><dark_gray>:</dark_gray> <white><note></white> <dark_gray>(<ago> ago)</dark_gray>"
+    removed: "<prefix><yellow>Removed note #<id>.</yellow>"
+    remove-not-found: "<prefix><red>No note #<id> for <white><target></white>.</red>"
+    error-generic: "<red>Something went wrong, try again.</red>"
+
   tags:
     players-only: "<red>Only players can use tags.</red>"
     # <tag> (component) — shown with prefix

@@ -205,6 +205,49 @@ public final class MessageKeys {
     public static final String GLOBALCHAT_LOCK_STATUS_LOCKED = "core.globalchat.lock-status-locked";
     public static final String GLOBALCHAT_LOCK_STATUS_UNLOCKED = "core.globalchat.lock-status-unlocked";
 
+    // --- chat mute ---
+    public static final String CHATMUTE_MUTED_BY_STAFF = "core.chatmute.muted-by-staff";
+    public static final String CHATMUTE_UNMUTED_BY_STAFF = "core.chatmute.unmuted-by-staff";
+
+    // --- chat toggle ---
+    public static final String CHATTOGGLE_HIDDEN = "core.chattoggle.hidden";
+    public static final String CHATTOGGLE_SHOWN = "core.chattoggle.shown";
+    public static final String CHATTOGGLE_PLAYERS_ONLY = "core.chattoggle.players-only";
+
+    // --- social spy ---
+    public static final String SOCIALSPY_FORMAT = "core.socialspy.format";
+    public static final String SOCIALSPY_TOGGLED_ON = "core.socialspy.toggled-on";
+    public static final String SOCIALSPY_TOGGLED_OFF = "core.socialspy.toggled-off";
+    public static final String SOCIALSPY_PLAYERS_ONLY = "core.socialspy.players-only";
+
+    // --- vanish ---
+    public static final String VANISH_ON = "core.vanish.vanished-on";
+    public static final String VANISH_OFF = "core.vanish.vanished-off";
+    public static final String VANISH_NOT_STAFF = "core.vanish.not-staff";
+    public static final String VANISH_PLAYERS_ONLY = "core.vanish.players-only";
+
+    // --- freeze ---
+    public static final String FREEZE_FROZE = "core.freeze.froze";
+    public static final String FREEZE_UNFROZE = "core.freeze.unfroze";
+    public static final String FREEZE_NOT_ONLINE = "core.freeze.not-online";
+
+    // --- staff mode ---
+    public static final String STAFFMODE_ENABLED = "core.staffmode.enabled";
+    public static final String STAFFMODE_DISABLED = "core.staffmode.disabled";
+    public static final String STAFFMODE_PLAYERS_ONLY = "core.staffmode.players-only";
+
+    // --- notes ---
+    public static final String NOTES_ADDED = "core.notes.added";
+    public static final String NOTES_TARGET_OFFLINE = "core.notes.target-offline";
+    public static final String NOTES_EMPTY = "core.notes.empty";
+    public static final String NOTES_TOO_LONG = "core.notes.too-long";
+    public static final String NOTES_NO_NOTES = "core.notes.no-notes";
+    public static final String NOTES_HEADER = "core.notes.header";
+    public static final String NOTES_ENTRY = "core.notes.entry";
+    public static final String NOTES_REMOVED = "core.notes.removed";
+    public static final String NOTES_REMOVE_NOT_FOUND = "core.notes.remove-not-found";
+    public static final String NOTES_ERROR_GENERIC = "core.notes.error-generic";
+
     // --- tags ---
     public static final String TAGS_PLAYERS_ONLY = "core.tags.players-only";
     public static final String TAGS_CURRENT = "core.tags.current";
