@@ -376,6 +376,15 @@ core:
     promoted: "<aqua><player></aqua> <gray>is now the party leader.</gray>"
     queued: "<green>The party has been queued for <white><type></white>!</green>"
     queue-usage: "<red>Usage: /party queue <type></red>"
+    # Party follow (shown WITH the party prefix). <leader>, <server> vary.
+    follow-prompt: "<aqua><leader></aqua> <gray>moved to <white><server></white>. <click:run_command:'/party follow'><hover:show_text:'<green>Click to follow'><green><bold>[Click to follow]</bold></green></hover></click>"
+    follow-sending: "<green>Following the party — sending you to <white><server></white>...</green>"
+    follow-already-there: "<yellow>You're already on the party leader's server.</yellow>"
+    follow-leader-unavailable: "<red>The party leader isn't on a server right now.</red>"
+    follow-you-are-leader: "<red>You're the party leader — your party follows you.</red>"
+    follow-server-unavailable: "<red>That server (<white><server></white>) isn't reachable from here.</red>"
+    follow-auto-on: "<green>Auto-follow enabled — you'll be moved automatically when the leader switches servers.</green>"
+    follow-auto-off: "<yellow>Auto-follow disabled.</yellow>"
     # These are shown WITHOUT the party prefix.
     list-header: "<blue><bold>Party</bold></blue> <gray>(<count>)</gray>"
     list-leader: " <gold>★</gold> <white><player></white> <gray>- <server></gray>"

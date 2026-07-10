@@ -333,6 +333,14 @@ public final class MessageKeys {
     public static final String PARTIES_LIST_MEMBER = "core.parties.list-member";
     public static final String PARTIES_CHAT_FORMAT = "core.parties.chat-format";
     public static final String PARTIES_PLAYERS_ONLY = "core.parties.players-only";
+    public static final String PARTIES_FOLLOW_PROMPT = "core.parties.follow-prompt";
+    public static final String PARTIES_FOLLOW_SENDING = "core.parties.follow-sending";
+    public static final String PARTIES_FOLLOW_ALREADY_THERE = "core.parties.follow-already-there";
+    public static final String PARTIES_FOLLOW_LEADER_UNAVAILABLE = "core.parties.follow-leader-unavailable";
+    public static final String PARTIES_FOLLOW_YOU_ARE_LEADER = "core.parties.follow-you-are-leader";
+    public static final String PARTIES_FOLLOW_SERVER_UNAVAILABLE = "core.parties.follow-server-unavailable";
+    public static final String PARTIES_FOLLOW_AUTO_ON = "core.parties.follow-auto-on";
+    public static final String PARTIES_FOLLOW_AUTO_OFF = "core.parties.follow-auto-off";
 
     // --- tags ---
     public static final String TAGS_PLAYERS_ONLY = "core.tags.players-only";
