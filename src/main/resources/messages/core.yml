@@ -1,0 +1,30 @@
+# ---------------------------------------------------------------------------
+# BloxenCore messages — the canonical source of truth.
+#
+# Edit copy HERE (one place, versioned in git). Every Bloxen plugin — the
+# Velocity proxy and the Paper/Folia backends — reads these same templates via
+# the bloxen-messages library and renders them locally with its own runtime
+# placeholders. To tweak a single server without a redeploy, override a key in
+# that server's plugins/<Plugin>/messages-overrides.yml.
+#
+# Any template may start with <prefix> to get the network branding.
+# Placeholders shown per message are supplied by the calling plugin.
+# ---------------------------------------------------------------------------
+core:
+  # Network-wide prefix (migrated from BloxenCore config.yml general.prefix).
+  prefix: "<gradient:#5e9bff:#a86bff><bold>Bloxen</bold></gradient> <dark_gray>»</dark_gray> "
+
+  staffchat:
+    # The staff-chat line itself — intentionally no <prefix>. (migrated from staffchat.yml)
+    # Placeholders: <server>, <sender>, <message>
+    format: "<dark_aqua><bold>SC</bold></dark_aqua> <gray>[<server>]</gray> <aqua><sender></aqua> <dark_gray>»</dark_gray> <white><message></white>"
+    toggled-on: "<prefix><green>Staff chat enabled. Your messages now go to staff chat.</green>"
+    toggled-off: "<prefix><yellow>Staff chat disabled.</yellow>"
+
+  messaging:
+    # (migrated from messaging.yml — the mute gate added in this sprint)
+    muted: "<prefix><red>You are muted and can't send private messages.</red>"
+
+  punishments:
+    # Placeholders: <reason>, <duration>
+    mute-notify: "<prefix><red>You have been muted.</red> <gray>Reason:</gray> <white><reason></white> <gray>Duration:</gray> <white><duration></white>"
