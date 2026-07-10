@@ -72,8 +72,11 @@ public final class MiniMessageMessageService implements MessageService {
         if (prefix == null) {
             return caller;
         }
-        // Prefix is trusted admin copy (it carries gradients/formatting), so parse it.
-        return TagResolver.resolver(Placeholder.parsed("prefix", prefix), caller);
+        // Caller placeholders FIRST so an explicit <prefix> from a call site wins over the auto network
+        // prefix (e.g. globalchat uses <prefix> for the sender's LuckPerms prefix). The network prefix is
+        // the fallback for the common case where a template just wants the branding. Trusted admin copy, so
+        // parse it (it carries gradients/formatting).
+        return TagResolver.resolver(caller, Placeholder.parsed("prefix", prefix));
     }
 
     private Component missing(String key) {

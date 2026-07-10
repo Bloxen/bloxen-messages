@@ -1,5 +1,6 @@
 package net.bloxen.messages;
 
+import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 
@@ -24,5 +25,10 @@ public final class Placeholders {
     /** Trusted text you intentionally want parsed as MiniMessage (a nested template, a prefix, …). */
     public static TagResolver parsed(String key, String value) {
         return Placeholder.parsed(key, value == null ? "" : value);
+    }
+
+    /** Inserts an already-rendered {@link Component} (e.g. a tag display) as the tag's value. */
+    public static TagResolver component(String key, Component value) {
+        return Placeholder.component(key, value);
     }
 }

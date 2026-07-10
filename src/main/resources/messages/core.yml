@@ -127,6 +127,49 @@ core:
     requests-empty: "<gray>You have no pending friend requests.</gray>"
     players-only: "<red>Only players can use friend commands.</red>"
 
+  globalchat:
+    # The global chat line. <prefix>/<suffix> are the sender's LuckPerms prefix/suffix (components,
+    # supplied by the caller — they override the auto network prefix); <player>, <server>, <message>.
+    # No network prefix on the chat line itself.
+    format: "<green>[G]</green> <prefix><yellow><player></yellow><suffix> <dark_gray>»</dark_gray> <white><message></white>"
+    players-only: "<red>Only players can use global chat.</red>"
+    toggled-on: "<prefix><green>Global chat enabled — your messages now go to global. Use /global again for local.</green>"
+    toggled-off: "<prefix><yellow>Global chat disabled — you're back in local chat.</yellow>"
+    unavailable-here: "<prefix><red>Global chat isn't available on this server.</red>"
+    muted: "<prefix><red>You are muted and can't use chat.</red>"
+    cooldown: "<prefix><red>You're chatting too fast — wait <seconds>s.</red>"
+    rate-limited: "<prefix><red>You're sending too many messages — slow down.</red>"
+    repeat-blocked: "<prefix><red>Please don't repeat the same message.</red>"
+    similar-blocked: "<prefix><red>Please don't repeat similar messages.</red>"
+    caps-blocked: "<prefix><red>Please don't use excessive caps.</red>"
+    word-blocked: "<prefix><red>Your message contained blocked content.</red>"
+    link-blocked: "<prefix><red>Links aren't allowed in chat.</red>"
+    chat-locked: "<prefix><red>Global chat is currently locked by staff.</red>"
+    chat-muted: "<prefix><red>Chat is muted right now.</red>"
+    newcomer-blocked: "<prefix><red>You're too new to chat yet — play a little longer first.</red>"
+    # <actor>
+    locked-by-staff: "<prefix><yellow>Global chat has been <red>locked</red> by <actor>.</yellow>"
+    unlocked-by-staff: "<prefix><yellow>Global chat has been <green>unlocked</green> by <actor>.</yellow>"
+    lock-status-locked: "<prefix><yellow>Global chat is currently <red>locked</red>.</yellow>"
+    lock-status-unlocked: "<prefix><yellow>Global chat is currently <green>open</green>.</yellow>"
+
+  tags:
+    players-only: "<red>Only players can use tags.</red>"
+    # <tag> (component) — shown with prefix
+    current: "<prefix><gray>Your tag: <tag></gray>"
+    none: "<prefix><gray>You have no tag selected. Use <yellow>/tag</yellow> to see options.</gray>"
+    # list output — no prefix. <id>, <tag> (component), <status> (component)
+    list-header: "<gold>── Tags ──</gold>"
+    list-entry: "<gray>• <yellow><id></yellow> <tag> <status></gray>"
+    owned-status: "<green>(owned)</green>"
+    locked-status: "<red>(locked)</red>"
+    set: "<prefix><green>Tag set to <tag></green>."
+    cleared: "<prefix><yellow>Tag cleared.</yellow>"
+    unknown: "<prefix><red>Unknown tag <white><id></white>. Use <yellow>/tag</yellow> to list them.</red>"
+    no-permission: "<prefix><red>You don't have access to that tag.</red>"
+    unavailable: "<prefix><red>Tags are unavailable right now.</red>"
+    error: "<prefix><red>That didn't work — try again.</red>"
+
   mail:
     players-only: "<red>Only players can use mail.</red>"
     sent: "<prefix><green>Mail sent to <white><target></white>.</green>"

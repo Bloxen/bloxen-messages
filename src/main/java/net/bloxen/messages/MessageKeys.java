@@ -109,6 +109,43 @@ public final class MessageKeys {
     public static final String FRIENDS_REQUESTS_EMPTY = "core.friends.requests-empty";
     public static final String FRIENDS_PLAYERS_ONLY = "core.friends.players-only";
 
+    // --- global chat ---
+    public static final String GLOBALCHAT_FORMAT = "core.globalchat.format";
+    public static final String GLOBALCHAT_PLAYERS_ONLY = "core.globalchat.players-only";
+    public static final String GLOBALCHAT_TOGGLED_ON = "core.globalchat.toggled-on";
+    public static final String GLOBALCHAT_TOGGLED_OFF = "core.globalchat.toggled-off";
+    public static final String GLOBALCHAT_UNAVAILABLE_HERE = "core.globalchat.unavailable-here";
+    public static final String GLOBALCHAT_MUTED = "core.globalchat.muted";
+    public static final String GLOBALCHAT_COOLDOWN = "core.globalchat.cooldown";
+    public static final String GLOBALCHAT_RATE_LIMITED = "core.globalchat.rate-limited";
+    public static final String GLOBALCHAT_REPEAT_BLOCKED = "core.globalchat.repeat-blocked";
+    public static final String GLOBALCHAT_SIMILAR_BLOCKED = "core.globalchat.similar-blocked";
+    public static final String GLOBALCHAT_CAPS_BLOCKED = "core.globalchat.caps-blocked";
+    public static final String GLOBALCHAT_WORD_BLOCKED = "core.globalchat.word-blocked";
+    public static final String GLOBALCHAT_LINK_BLOCKED = "core.globalchat.link-blocked";
+    public static final String GLOBALCHAT_CHAT_LOCKED = "core.globalchat.chat-locked";
+    public static final String GLOBALCHAT_CHAT_MUTED = "core.globalchat.chat-muted";
+    public static final String GLOBALCHAT_NEWCOMER_BLOCKED = "core.globalchat.newcomer-blocked";
+    public static final String GLOBALCHAT_LOCKED_BY_STAFF = "core.globalchat.locked-by-staff";
+    public static final String GLOBALCHAT_UNLOCKED_BY_STAFF = "core.globalchat.unlocked-by-staff";
+    public static final String GLOBALCHAT_LOCK_STATUS_LOCKED = "core.globalchat.lock-status-locked";
+    public static final String GLOBALCHAT_LOCK_STATUS_UNLOCKED = "core.globalchat.lock-status-unlocked";
+
+    // --- tags ---
+    public static final String TAGS_PLAYERS_ONLY = "core.tags.players-only";
+    public static final String TAGS_CURRENT = "core.tags.current";
+    public static final String TAGS_NONE = "core.tags.none";
+    public static final String TAGS_LIST_HEADER = "core.tags.list-header";
+    public static final String TAGS_LIST_ENTRY = "core.tags.list-entry";
+    public static final String TAGS_OWNED_STATUS = "core.tags.owned-status";
+    public static final String TAGS_LOCKED_STATUS = "core.tags.locked-status";
+    public static final String TAGS_SET = "core.tags.set";
+    public static final String TAGS_CLEARED = "core.tags.cleared";
+    public static final String TAGS_UNKNOWN = "core.tags.unknown";
+    public static final String TAGS_NO_PERMISSION = "core.tags.no-permission";
+    public static final String TAGS_UNAVAILABLE = "core.tags.unavailable";
+    public static final String TAGS_ERROR = "core.tags.error";
+
     // --- mail ---
     public static final String MAIL_PLAYERS_ONLY = "core.mail.players-only";
     public static final String MAIL_SENT = "core.mail.sent";
