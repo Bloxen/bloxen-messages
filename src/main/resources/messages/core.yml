@@ -284,6 +284,101 @@ core:
     remove-not-found: "<prefix><red>No note #<id> for <white><target></white>.</red>"
     error-generic: "<red>Something went wrong, try again.</red>"
 
+  glist:
+    # No prefix. <total> / <server>,<count>,<players>
+    header: "<gold><bold>Network Players</bold></gold> <gray>(<total>)</gray>"
+    server-line: "<yellow><server></yellow> <gray>(<count>):</gray> <white><players></white>"
+    empty: "<gray>No players are online.</gray>"
+
+  stafflist:
+    # No prefix. <total> / <rank>,<count>,<members>
+    header: "<aqua><bold>Online Staff</bold></aqua> <gray>(<total>)</gray>"
+    rank-line: "<gold><rank></gold> <gray>(<count>):</gray> <white><members></white>"
+    empty: "<gray>No staff are currently online.</gray>"
+
+  playerfinder:
+    # <player>, <server>
+    not-online: "<prefix><red>Player <white><player></white> is not online.</red>"
+    on-server: "<prefix><gray><white><player></white> is on <green><server></green>.</gray>"
+
+  queue:
+    # <type>, <pos>, <size>, <server>, <servers>
+    joined: "<prefix><green>Queued for <white><type></white> — position <white><pos></white>.</green>"
+    already-queued: "<prefix><yellow>Already queued for <white><type></white> (position <pos>). Use /queue leave first.</yellow>"
+    left: "<prefix><yellow>You left the queue.</yellow>"
+    not-queued: "<prefix><red>You're not in a queue.</red>"
+    sending: "<prefix><green>A slot opened — sending you to <white><server></white>...</green>"
+    status: "<prefix><gray>Queued for <white><type></white> — position <white><pos></white>/<white><size></white>.</gray>"
+    players-only: "<prefix><red>Only players can queue.</red>"
+    list-header: "<prefix><gold>Queues:</gold>"
+    list-line: "<prefix><gray> - <white><type></white>: <yellow><size></yellow> waiting, <green><servers></green> server(s) ready</gray>"
+    list-empty: "<prefix><gray>No active queues.</gray>"
+
+  send:
+    server-players-only: "<red>Only players can use /server.</red>"
+    unknown-server-short: "<prefix><red>Unknown server.</red>"
+    # <server>
+    unknown-server: "<prefix><red>Unknown server: <white><server></white></red>"
+    sendall-confirm: "<prefix><yellow>This will move <bold>everyone</bold> to <white><server></white>. Run <white>/sendall <server> confirm</white> to proceed.</yellow>"
+    # <player>, <server>
+    sent: "<prefix><green>Sent <white><player></white> to <white><server></white>.</green>"
+    not-online: "<prefix><red>Player <white><player></white> is not online.</red>"
+    send-requested: "<prefix><green>Requested move of <white><player></white> to <white><server></white>.</green>"
+    sendall-none: "<prefix><yellow>No players to move to <white><server></white>.</yellow>"
+    # <count>, <server>, <done>, <total>
+    sendall-complete: "<prefix><green>/sendall complete: moved <white><count></white> player(s) to <white><server></white>.</green>"
+    sendall-progress: "<prefix><gray>/sendall progress: <white><done>/<total></white></gray>"
+
+  commands:
+    ping: "<prefix><green>Pong!</green> BloxenCore is up."
+    # <modules> is a pre-rendered MiniMessage list
+    modules: "<prefix><gray>Modules:</gray> <modules>"
+    reloaded-all: "<prefix><green>Reloaded all modules.</green>"
+    reloaded-all-partial: "<prefix><yellow>Reloaded all modules.</yellow> <red>Still failing:</red> <white><modules></white> <gray>— check the console.</gray>"
+    no-such-module: "<prefix><red>No such module: <white><module></white></red>"
+    reloaded: "<prefix><green>Reloaded module <white><module></white>.</green>"
+    recovered: "<prefix><green>Recovered module <white><module></white></green> <gray>(it had failed to start).</gray>"
+    still-failed: "<prefix><red>Module <white><module></white> is still failing to start — check the console for the cause.</red>"
+
+  announcements:
+    toggled-on: "<prefix><green>You'll now see announcements.</green>"
+    toggled-off: "<prefix><yellow>You'll no longer see announcements.</yellow>"
+    players-only: "<red>Only players can toggle announcements.</red>"
+
+  chatlog:
+    # <count> / <player>,<server>,<message>,<reason>,<ago> — no prefix
+    header: "<gold>── Chat log (<count>) ──</gold>"
+    entry: "<gray>[<white><server></white>]</gray> <yellow><player></yellow> <dark_gray>»</dark_gray> <white><message></white> <dark_gray>(<ago> ago)</dark_gray>"
+    empty: "<gray>No chat-log entries.</gray>"
+
+  parties:
+    # These lines are shown WITH the party prefix (prepended by the module). <player>,<seconds>,<type> vary.
+    not-online: "<red><player> isn't online.</red>"
+    cannot-self: "<red>You can't do that to yourself.</red>"
+    only-leader: "<red>Only the party leader can do that.</red>"
+    not-in-party: "<red>You aren't in a party.</red>"
+    muted: "<red>You are muted and can't use party chat.</red>"
+    already-in-party: "<red><player> is already in a party.</red>"
+    you-are-in-party: "<red>You're already in a party. Leave it first.</red>"
+    invited: "<green>Invited <white><player></white> to the party.</green>"
+    invite-received: "<aqua><player></aqua> <gray>invited you to their party. <yellow>/party accept</yellow> <gray>(expires in <white><seconds>s</white>)</gray>"
+    no-invite: "<red>You have no pending party invite.</red>"
+    invite-expired: "<red>That party invite has expired.</red>"
+    joined: "<green><player> joined the party.</green>"
+    left: "<yellow><player> left the party.</yellow>"
+    kicked: "<yellow><player> was kicked from the party.</yellow>"
+    not-in-your-party: "<red><player> isn't in your party.</red>"
+    disbanded: "<red>The party has been disbanded.</red>"
+    promoted: "<aqua><player></aqua> <gray>is now the party leader.</gray>"
+    queued: "<green>The party has been queued for <white><type></white>!</green>"
+    queue-usage: "<red>Usage: /party queue <type></red>"
+    # These are shown WITHOUT the party prefix.
+    list-header: "<blue><bold>Party</bold></blue> <gray>(<count>)</gray>"
+    list-leader: " <gold>★</gold> <white><player></white> <gray>- <server></gray>"
+    list-member: " <gray>•</gray> <white><player></white> <gray>- <server></gray>"
+    chat-format: "<blue>Party</blue> <white><player></white><dark_gray>:</dark_gray> <gray><message></gray>"
+    players-only: "<red>Only players can use party commands.</red>"
+
   tags:
     players-only: "<red>Only players can use tags.</red>"
     # <tag> (component) — shown with prefix

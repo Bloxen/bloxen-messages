@@ -248,6 +248,90 @@ public final class MessageKeys {
     public static final String NOTES_REMOVE_NOT_FOUND = "core.notes.remove-not-found";
     public static final String NOTES_ERROR_GENERIC = "core.notes.error-generic";
 
+    // --- glist ---
+    public static final String GLIST_HEADER = "core.glist.header";
+    public static final String GLIST_SERVER_LINE = "core.glist.server-line";
+    public static final String GLIST_EMPTY = "core.glist.empty";
+
+    // --- stafflist ---
+    public static final String STAFFLIST_HEADER = "core.stafflist.header";
+    public static final String STAFFLIST_RANK_LINE = "core.stafflist.rank-line";
+    public static final String STAFFLIST_EMPTY = "core.stafflist.empty";
+
+    // --- player finder ---
+    public static final String FIND_NOT_ONLINE = "core.playerfinder.not-online";
+    public static final String FIND_ON_SERVER = "core.playerfinder.on-server";
+
+    // --- queue ---
+    public static final String QUEUE_JOINED = "core.queue.joined";
+    public static final String QUEUE_ALREADY_QUEUED = "core.queue.already-queued";
+    public static final String QUEUE_LEFT = "core.queue.left";
+    public static final String QUEUE_NOT_QUEUED = "core.queue.not-queued";
+    public static final String QUEUE_SENDING = "core.queue.sending";
+    public static final String QUEUE_STATUS = "core.queue.status";
+    public static final String QUEUE_PLAYERS_ONLY = "core.queue.players-only";
+    public static final String QUEUE_LIST_HEADER = "core.queue.list-header";
+    public static final String QUEUE_LIST_LINE = "core.queue.list-line";
+    public static final String QUEUE_LIST_EMPTY = "core.queue.list-empty";
+
+    // --- send commands ---
+    public static final String SEND_SERVER_PLAYERS_ONLY = "core.send.server-players-only";
+    public static final String SEND_UNKNOWN_SERVER_SHORT = "core.send.unknown-server-short";
+    public static final String SEND_UNKNOWN_SERVER = "core.send.unknown-server";
+    public static final String SEND_SENDALL_CONFIRM = "core.send.sendall-confirm";
+    public static final String SEND_SENT = "core.send.sent";
+    public static final String SEND_NOT_ONLINE = "core.send.not-online";
+    public static final String SEND_REQUESTED = "core.send.send-requested";
+    public static final String SEND_SENDALL_NONE = "core.send.sendall-none";
+    public static final String SEND_SENDALL_COMPLETE = "core.send.sendall-complete";
+    public static final String SEND_SENDALL_PROGRESS = "core.send.sendall-progress";
+
+    // --- /bloxen core commands ---
+    public static final String COMMANDS_PING = "core.commands.ping";
+    public static final String COMMANDS_MODULES = "core.commands.modules";
+    public static final String COMMANDS_RELOADED_ALL = "core.commands.reloaded-all";
+    public static final String COMMANDS_RELOADED_ALL_PARTIAL = "core.commands.reloaded-all-partial";
+    public static final String COMMANDS_NO_SUCH_MODULE = "core.commands.no-such-module";
+    public static final String COMMANDS_RELOADED = "core.commands.reloaded";
+    public static final String COMMANDS_RECOVERED = "core.commands.recovered";
+    public static final String COMMANDS_STILL_FAILED = "core.commands.still-failed";
+
+    // --- announcements ---
+    public static final String ANNOUNCEMENTS_TOGGLED_ON = "core.announcements.toggled-on";
+    public static final String ANNOUNCEMENTS_TOGGLED_OFF = "core.announcements.toggled-off";
+    public static final String ANNOUNCEMENTS_PLAYERS_ONLY = "core.announcements.players-only";
+
+    // --- chat log ---
+    public static final String CHATLOG_HEADER = "core.chatlog.header";
+    public static final String CHATLOG_ENTRY = "core.chatlog.entry";
+    public static final String CHATLOG_EMPTY = "core.chatlog.empty";
+
+    // --- parties ---
+    public static final String PARTIES_NOT_ONLINE = "core.parties.not-online";
+    public static final String PARTIES_CANNOT_SELF = "core.parties.cannot-self";
+    public static final String PARTIES_ONLY_LEADER = "core.parties.only-leader";
+    public static final String PARTIES_NOT_IN_PARTY = "core.parties.not-in-party";
+    public static final String PARTIES_MUTED = "core.parties.muted";
+    public static final String PARTIES_ALREADY_IN_PARTY = "core.parties.already-in-party";
+    public static final String PARTIES_YOU_ARE_IN_PARTY = "core.parties.you-are-in-party";
+    public static final String PARTIES_INVITED = "core.parties.invited";
+    public static final String PARTIES_INVITE_RECEIVED = "core.parties.invite-received";
+    public static final String PARTIES_NO_INVITE = "core.parties.no-invite";
+    public static final String PARTIES_INVITE_EXPIRED = "core.parties.invite-expired";
+    public static final String PARTIES_JOINED = "core.parties.joined";
+    public static final String PARTIES_LEFT = "core.parties.left";
+    public static final String PARTIES_KICKED = "core.parties.kicked";
+    public static final String PARTIES_NOT_IN_YOUR_PARTY = "core.parties.not-in-your-party";
+    public static final String PARTIES_DISBANDED = "core.parties.disbanded";
+    public static final String PARTIES_PROMOTED = "core.parties.promoted";
+    public static final String PARTIES_QUEUED = "core.parties.queued";
+    public static final String PARTIES_QUEUE_USAGE = "core.parties.queue-usage";
+    public static final String PARTIES_LIST_HEADER = "core.parties.list-header";
+    public static final String PARTIES_LIST_LEADER = "core.parties.list-leader";
+    public static final String PARTIES_LIST_MEMBER = "core.parties.list-member";
+    public static final String PARTIES_CHAT_FORMAT = "core.parties.chat-format";
+    public static final String PARTIES_PLAYERS_ONLY = "core.parties.players-only";
+
     // --- tags ---
     public static final String TAGS_PLAYERS_ONLY = "core.tags.players-only";
     public static final String TAGS_CURRENT = "core.tags.current";
