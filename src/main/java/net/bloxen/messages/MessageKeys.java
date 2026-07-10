@@ -297,6 +297,13 @@ public final class MessageKeys {
     public static final String COMMANDS_RELOADED = "core.commands.reloaded";
     public static final String COMMANDS_RECOVERED = "core.commands.recovered";
     public static final String COMMANDS_STILL_FAILED = "core.commands.still-failed";
+    public static final String COMMANDS_STATUS = "core.commands.status";
+
+    // --- rejoin ---
+    public static final String REJOIN_PROMPT = "core.rejoin.prompt";
+    public static final String REJOIN_SENDING = "core.rejoin.sending";
+    public static final String REJOIN_NONE = "core.rejoin.none";
+    public static final String REJOIN_UNAVAILABLE = "core.rejoin.unavailable";
 
     // --- announcements ---
     public static final String ANNOUNCEMENTS_TOGGLED_ON = "core.announcements.toggled-on";

@@ -343,6 +343,15 @@ core:
     reloaded: "<prefix><green>Reloaded module <white><module></white>.</green>"
     recovered: "<prefix><green>Recovered module <white><module></white></green> <gray>(it had failed to start).</gray>"
     still-failed: "<prefix><red>Module <white><module></white> is still failing to start — check the console for the cause.</red>"
+    # <body> is a pre-rendered, multi-line MiniMessage status dump (trusted internal markup).
+    status: "<gold><bold>BloxenCore status</bold></gold><newline><body>"
+
+  rejoin:
+    # <type>, <server> — shown when a player reconnects after dropping mid-match.
+    prompt: "<gold>» </gold><gray>You dropped from <white><type></white>. <click:run_command:'/rejoin'><hover:show_text:'<green>Reconnect to <white><server>'><green><bold>[Click to rejoin]</bold></green></hover></click>"
+    sending: "<green>Reconnecting you to <white><server></white>…</green>"
+    none: "<red>You have no recent match to rejoin.</red>"
+    unavailable: "<red>Your previous match is no longer available.</red>"
 
   announcements:
     toggled-on: "<prefix><green>You'll now see announcements.</green>"
