@@ -18,6 +18,7 @@ public final class MessageKeys {
     public static final String STAFFCHAT_FORMAT = "core.staffchat.format";
     public static final String STAFFCHAT_TOGGLED_ON = "core.staffchat.toggled-on";
     public static final String STAFFCHAT_TOGGLED_OFF = "core.staffchat.toggled-off";
+    public static final String STAFFCHAT_PLAYERS_ONLY = "core.staffchat.players-only";
 
     // --- private messages ---
     public static final String MESSAGING_MUTED = "core.messaging.muted";

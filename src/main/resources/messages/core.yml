@@ -20,6 +20,7 @@ core:
     format: "<dark_aqua><bold>SC</bold></dark_aqua> <gray>[<server>]</gray> <aqua><sender></aqua> <dark_gray>»</dark_gray> <white><message></white>"
     toggled-on: "<prefix><green>Staff chat enabled. Your messages now go to staff chat.</green>"
     toggled-off: "<prefix><yellow>Staff chat disabled.</yellow>"
+    players-only: "<red>Only players can use staff chat.</red>"
 
   messaging:
     # (migrated from messaging.yml — the mute gate added in this sprint)
