@@ -68,6 +68,47 @@ public final class MessageKeys {
     public static final String JOINLEAVE_QUIT = "core.joinleave.quit";
     public static final String JOINLEAVE_FIRST_JOIN = "core.joinleave.first-join";
 
+    // --- reports ---
+    public static final String REPORTS_STAFF_FORMAT = "core.reports.staff-format";
+    public static final String REPORTS_REPORTER_CONFIRM = "core.reports.reporter-confirm";
+    public static final String REPORTS_TARGET_NOT_FOUND = "core.reports.target-not-found";
+    public static final String REPORTS_ON_COOLDOWN = "core.reports.on-cooldown";
+    public static final String REPORTS_BAD_REASON = "core.reports.bad-reason";
+    public static final String REPORTS_PLAYERS_ONLY = "core.reports.players-only";
+    public static final String REPORTS_ERROR_GENERIC = "core.reports.error-generic";
+    public static final String REPORTS_SAVE_FAILED = "core.reports.save-failed";
+    public static final String REPORTS_LIST_FAILED = "core.reports.list-failed";
+    public static final String REPORTS_CLOSE_FAILED = "core.reports.close-failed";
+    public static final String REPORTS_LIST_HEADER = "core.reports.list-header";
+    public static final String REPORTS_LIST_ENTRY = "core.reports.list-entry";
+    public static final String REPORTS_LIST_EMPTY = "core.reports.list-empty";
+    public static final String REPORTS_CLOSED = "core.reports.closed";
+    public static final String REPORTS_CLOSE_NOT_FOUND = "core.reports.close-not-found";
+    public static final String REPORTS_CLOSE_BROADCAST = "core.reports.close-broadcast";
+
+    // --- friends ---
+    public static final String FRIENDS_NOT_FOUND = "core.friends.not-found";
+    public static final String FRIENDS_CANNOT_SELF = "core.friends.cannot-self";
+    public static final String FRIENDS_REQUEST_SENT = "core.friends.request-sent";
+    public static final String FRIENDS_ALREADY_REQUESTED = "core.friends.already-requested";
+    public static final String FRIENDS_ALREADY_FRIENDS = "core.friends.already-friends";
+    public static final String FRIENDS_NOW_FRIENDS = "core.friends.now-friends";
+    public static final String FRIENDS_REMOVED = "core.friends.removed";
+    public static final String FRIENDS_NOT_FRIENDS = "core.friends.not-friends";
+    public static final String FRIENDS_DENIED = "core.friends.denied";
+    public static final String FRIENDS_NO_REQUEST = "core.friends.no-request";
+    public static final String FRIENDS_NOTIFY_REQUEST = "core.friends.notify-request";
+    public static final String FRIENDS_NOTIFY_ACCEPTED = "core.friends.notify-accepted";
+    public static final String FRIENDS_PENDING_ON_JOIN = "core.friends.pending-on-join";
+    public static final String FRIENDS_LIST_HEADER = "core.friends.list-header";
+    public static final String FRIENDS_LIST_ONLINE = "core.friends.list-online";
+    public static final String FRIENDS_LIST_OFFLINE = "core.friends.list-offline";
+    public static final String FRIENDS_LIST_EMPTY = "core.friends.list-empty";
+    public static final String FRIENDS_REQUESTS_HEADER = "core.friends.requests-header";
+    public static final String FRIENDS_REQUESTS_ENTRY = "core.friends.requests-entry";
+    public static final String FRIENDS_REQUESTS_EMPTY = "core.friends.requests-empty";
+    public static final String FRIENDS_PLAYERS_ONLY = "core.friends.players-only";
+
     // --- mail ---
     public static final String MAIL_PLAYERS_ONLY = "core.mail.players-only";
     public static final String MAIL_SENT = "core.mail.sent";

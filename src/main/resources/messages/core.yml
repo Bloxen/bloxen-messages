@@ -81,6 +81,52 @@ core:
     quit: "<dark_gray>[<red>-</red>]</dark_gray> <gray><white><player></white> left.</gray>"
     first-join: "<gold>✦ Please welcome <white><player></white> to the network for the first time!</gold>"
 
+  reports:
+    # <id>, <reporter>, <reported>, <server>, <reason> — no prefix (staff broadcast line)
+    staff-format: "<red><bold>REPORT</bold></red> <gray>#<id></gray> <white><reporter></white> <gray>reported</gray> <white><reported></white> <gray>(<server>):</gray> <yellow><reason></yellow>"
+    reporter-confirm: "<prefix><green>Your report has been sent to staff. Thank you!</green>"
+    target-not-found: "<prefix><red>Could not find a player named <white><target></white>.</red>"
+    on-cooldown: "<prefix><red>Please wait <white><seconds>s</white> before reporting again.</red>"
+    bad-reason: "<prefix><red>Your reason must be between <white><min></white> and <white><max></white> characters.</red>"
+    players-only: "<red>Only players can file reports.</red>"
+    error-generic: "<red>Something went wrong, try again.</red>"
+    save-failed: "<red>Your report could not be saved. Please try again.</red>"
+    list-failed: "<red>Could not load reports, try again.</red>"
+    close-failed: "<red>Could not close the report, try again.</red>"
+    # <count> / <id>,<reporter>,<reported>,<server>,<reason>,<ago> — no prefix (list output)
+    list-header: "<gold>── Open reports (<count>) ──</gold>"
+    list-entry: "<gray>#<id></gray> <white><reporter></white> <dark_gray>»</dark_gray> <white><reported></white> <gray>(<server>)</gray> <yellow><reason></yellow> <dark_gray>(<ago> ago)</dark_gray>"
+    list-empty: "<gray>No open reports.</gray>"
+    closed: "<prefix><green>Report #<id> closed.</green>"
+    close-not-found: "<prefix><red>No open report #<id>.</red>"
+    close-broadcast: "<prefix><gray>Report <white>#<id></white> closed by <white><actor></white>.</gray>"
+
+  friends:
+    # <player> throughout unless noted — no prefix on any friends line
+    not-found: "<red>Player <player> was not found.</red>"
+    cannot-self: "<red>You can't add yourself.</red>"
+    request-sent: "<green>Friend request sent to <white><player></white>.</green>"
+    already-requested: "<yellow>You already have a pending request to <white><player></white>.</yellow>"
+    already-friends: "<yellow>You are already friends with <white><player></white>.</yellow>"
+    now-friends: "<green>You are now friends with <white><player></white>!</green>"
+    removed: "<yellow>Removed <white><player></white> from your friends.</yellow>"
+    not-friends: "<red>You aren't friends with <white><player></white>.</red>"
+    denied: "<yellow>Denied <white><player></white>'s friend request.</yellow>"
+    no-request: "<red>You have no friend request from <white><player></white>.</red>"
+    notify-request: "<aqua><player></aqua> <gray>sent you a friend request. <yellow>/friend accept <player></yellow></gray>"
+    notify-accepted: "<aqua><player></aqua> <green>accepted your friend request.</green>"
+    pending-on-join: "<gray>You have <yellow><count></yellow> pending friend request(s). <yellow>/friend requests</yellow></gray>"
+    # <online>, <total>
+    list-header: "<gold><bold>Friends</bold></gold> <gray>(<online>/<total> online)</gray>"
+    # <player>, <server>
+    list-online: " <green>●</green> <white><player></white> <gray>- <server></gray>"
+    list-offline: " <dark_gray>●</dark_gray> <gray><player></gray>"
+    list-empty: "<gray>You have no friends yet. <yellow>/friend add <player></yellow></gray>"
+    requests-header: "<gold><bold>Friend requests</bold></gold> <gray>(<count>)</gray>"
+    requests-entry: " <aqua><player></aqua> <gray>- <yellow>/friend accept <player></yellow> <dark_gray>| <yellow>/friend deny <player></yellow></gray>"
+    requests-empty: "<gray>You have no pending friend requests.</gray>"
+    players-only: "<red>Only players can use friend commands.</red>"
+
   mail:
     players-only: "<red>Only players can use mail.</red>"
     sent: "<prefix><green>Mail sent to <white><target></white>.</green>"
