@@ -414,4 +414,10 @@ public final class MessageKeys {
     public static final String COSMETICS_ADMIN_REVOKED = "core.cosmetics.admin-revoked";
     public static final String COSMETICS_ADMIN_NOT_OWNED = "core.cosmetics.admin-not-owned";
     public static final String COSMETICS_ERROR = "core.cosmetics.error";
+    // Phase G2 — Blox purchase path
+    public static final String COSMETICS_PRICE_STATUS = "core.cosmetics.price-status";
+    public static final String COSMETICS_BOUGHT = "core.cosmetics.bought";
+    public static final String COSMETICS_BUY_INSUFFICIENT = "core.cosmetics.buy-insufficient";
+    public static final String COSMETICS_NOT_FOR_SALE = "core.cosmetics.not-for-sale";
+    public static final String COSMETICS_ALREADY_OWNED = "core.cosmetics.already-owned";
 }

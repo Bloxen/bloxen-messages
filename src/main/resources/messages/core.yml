@@ -475,3 +475,9 @@ core:
     admin-revoked: "<prefix><green>Revoked <cosmetic> from <white><target></white>.</green>"
     admin-not-owned: "<prefix><red><white><target></white> doesn't own <cosmetic>.</red>"
     error: "<prefix><red>That didn't work — try again.</red>"
+    # Phase G2 — Blox purchase path. <price> is pre-formatted (e.g. "500 Blox").
+    price-status: "<yellow>(<price>)</yellow>"
+    bought: "<prefix><green>Bought <cosmetic> for <price>.</green>"
+    buy-insufficient: "<prefix><red>You need <price> to buy <cosmetic>.</red>"
+    not-for-sale: "<prefix><red><cosmetic> isn't for sale.</red>"
+    already-owned: "<prefix><yellow>You already own <cosmetic>.</yellow>"
