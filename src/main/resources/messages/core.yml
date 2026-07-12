@@ -449,3 +449,29 @@ core:
     cleared: "<prefix><yellow>Cleared <white><count></white> mail(s).</yellow>"
     new-mail: "<prefix><gold>✉ New mail from <white><sender></white>! Use <yellow>/mail read</yellow>.</gold>"
     unread-on-join: "<prefix><gold>✉ You have <white><count></white> unread mail. Use <yellow>/mail read</yellow>.</gold>"
+
+  cosmetics:
+    players-only: "<red>Only players can use cosmetics.</red>"
+    # list output — no prefix. <category>, <id>, <cosmetic> (component), <status> (component)
+    list-header: "<gold><bold>── Cosmetics ──</bold></gold>"
+    list-category: "<yellow><category></yellow>"
+    list-entry: "<gray>• <yellow><id></yellow> <cosmetic> <status></gray>"
+    owned-status: "<green>(owned)</green>"
+    locked-status: "<red>(locked)</red>"
+    equipped-status: "<aqua>(equipped)</aqua>"
+    # <cosmetic> (component)
+    equipped: "<prefix><green>Equipped <cosmetic>.</green>"
+    already-equipped: "<prefix><yellow>You already have <cosmetic> equipped.</yellow>"
+    # <category>
+    unequipped: "<prefix><yellow>Unequipped your <category>.</yellow>"
+    not-equipped: "<prefix><red>You don't have anything equipped in that category.</red>"
+    unknown: "<prefix><red>Unknown cosmetic <white><id></white>. Use <yellow>/cosmetics</yellow> to list them.</red>"
+    unknown-category: "<prefix><red>Unknown cosmetic category <white><category></white>.</red>"
+    no-permission: "<prefix><red>You don't own that cosmetic.</red>"
+    target-not-found: "<prefix><red>Player <white><target></white> has never joined the network.</red>"
+    # <cosmetic> (component), <target>
+    admin-granted: "<prefix><green>Granted <cosmetic> to <white><target></white>.</green>"
+    admin-already-owned: "<prefix><red><white><target></white> already owns <cosmetic>.</red>"
+    admin-revoked: "<prefix><green>Revoked <cosmetic> from <white><target></white>.</green>"
+    admin-not-owned: "<prefix><red><white><target></white> doesn't own <cosmetic>.</red>"
+    error: "<prefix><red>That didn't work — try again.</red>"
