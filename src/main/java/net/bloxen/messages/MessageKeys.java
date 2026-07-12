@@ -420,4 +420,22 @@ public final class MessageKeys {
     public static final String COSMETICS_BUY_INSUFFICIENT = "core.cosmetics.buy-insufficient";
     public static final String COSMETICS_NOT_FOR_SALE = "core.cosmetics.not-for-sale";
     public static final String COSMETICS_ALREADY_OWNED = "core.cosmetics.already-owned";
+
+    // --- crates ---
+    public static final String CRATES_PLAYERS_ONLY = "core.crates.players-only";
+    public static final String CRATES_LIST_HEADER = "core.crates.list-header";
+    public static final String CRATES_LIST_ENTRY = "core.crates.list-entry";
+    public static final String CRATES_ODDS_HEADER = "core.crates.odds-header";
+    public static final String CRATES_ODDS_ENTRY = "core.crates.odds-entry";
+    public static final String CRATES_UNKNOWN = "core.crates.unknown";
+    public static final String CRATES_NO_KEY = "core.crates.no-key";
+    public static final String CRATES_EMPTY_CRATE = "core.crates.empty-crate";
+    public static final String CRATES_OPENED = "core.crates.opened";
+    public static final String CRATES_HISTORY_HEADER = "core.crates.history-header";
+    public static final String CRATES_HISTORY_ENTRY = "core.crates.history-entry";
+    public static final String CRATES_HISTORY_EMPTY = "core.crates.history-empty";
+    public static final String CRATES_ADMIN_GAVE_KEY = "core.crates.admin-gave-key";
+    public static final String CRATES_TARGET_NOT_FOUND = "core.crates.target-not-found";
+    public static final String CRATES_BAD_AMOUNT = "core.crates.bad-amount";
+    public static final String CRATES_ERROR = "core.crates.error";
 }

@@ -481,3 +481,26 @@ core:
     buy-insufficient: "<prefix><red>You need <price> to buy <cosmetic>.</red>"
     not-for-sale: "<prefix><red><cosmetic> isn't for sale.</red>"
     already-owned: "<prefix><yellow>You already own <cosmetic>.</yellow>"
+
+  crates:
+    players-only: "<red>Only players can use crates.</red>"
+    # list output — no prefix. <id>, <crate> (component), <keys>
+    list-header: "<gold><bold>── Crates ──</bold></gold>"
+    list-entry: "<gray>• <yellow><id></yellow> <crate> <dark_gray>(<keys> keys)</dark_gray></gray>"
+    # odds output — no prefix. <crate> (component) for header; <cosmetic> (component), <percent> for entries
+    odds-header: "<gold>── Odds: <crate> ──</gold>"
+    odds-entry: "<gray>• <cosmetic> <dark_gray>(<percent>%)</dark_gray></gray>"
+    unknown: "<prefix><red>Unknown crate <white><id></white>. Use <yellow>/crates</yellow> to list them.</red>"
+    no-key: "<prefix><red>You don't have a key for <crate>.</red>"
+    empty-crate: "<prefix><red><crate> has no rewards configured — tell staff.</red>"
+    # <cosmetic> (component)
+    opened: "<prefix><green>You opened <crate> and won <cosmetic>!</green>"
+    history-header: "<gold>── Crate History ──</gold>"
+    # <crate> (component), <cosmetic> (component), <ago>
+    history-entry: "<gray>[<white><ago> ago</white>] <crate> <dark_gray>→</dark_gray> <cosmetic></gray>"
+    history-empty: "<prefix><gray>You haven't opened any crates yet.</gray>"
+    # <target>, <amount>, <crate> (component)
+    admin-gave-key: "<prefix><green>Gave <white><target></white> <amount> key(s) for <crate>.</green>"
+    target-not-found: "<prefix><red>Player <white><target></white> has never joined the network.</red>"
+    bad-amount: "<prefix><red>Enter a whole number greater than zero.</red>"
+    error: "<prefix><red>That didn't work — try again.</red>"
