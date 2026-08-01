@@ -1,0 +1,46 @@
+name: Release
+
+# Tag a commit `vX.Y.Z` and push the tag to cut a release:
+#   git tag v1.2.0 && git push origin v1.2.0
+#
+# Consumers (BloxenCore-Paper, BloxenCore-Velocity, BloxRealm, ...) resolve this library from JitPack,
+# which builds straight from the tag — so the tag itself is the publish step. The GitHub Release below
+# just gives humans a downloadable jar and generated notes.
+on:
+  push:
+    # This repo's existing tags are unprefixed (1.15.0, 1.14.0, ...) because JitPack turns the tag
+    # name straight into the resolvable version — consumers pin `com.github.Bloxen:bloxen-messages:1.15.0`.
+    # Keep that convention working, and accept `v*` too.
+    tags: [ '[0-9]*', 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # needed to create the GitHub Release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Validate Gradle wrapper
+        uses: gradle/actions/wrapper-validation@v4
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build
+        run: ./gradlew build --no-daemon --stacktrace
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/libs/*.jar
+          generate_release_notes: true
+          fail_on_unmatched_files: true
