@@ -438,4 +438,85 @@ public final class MessageKeys {
     public static final String CRATES_TARGET_NOT_FOUND = "core.crates.target-not-found";
     public static final String CRATES_BAD_AMOUNT = "core.crates.bad-amount";
     public static final String CRATES_ERROR = "core.crates.error";
+
+    // --- shared command feedback ---
+    // Several modules each carried their own copy of these, and the wording had already drifted.
+    public static final String COMMON_NO_PERMISSION = "core.common.no-permission";
+    public static final String COMMON_NO_PERMISSION_OTHERS = "core.common.no-permission-others";
+    public static final String COMMON_PLAYERS_ONLY = "core.common.players-only";
+    public static final String COMMON_CONSOLE_NEEDS_PLAYER = "core.common.console-needs-player";
+    public static final String COMMON_PLAYER_NOT_ONLINE = "core.common.player-not-online";
+    public static final String COMMON_USAGE = "core.common.usage";
+
+    // --- gamemode shortcuts (/gmc /gms /gma /gmsp) ---
+    public static final String GAMEMODE_SET_SELF = "core.gamemode.set-self";
+    public static final String GAMEMODE_SET_OTHER = "core.gamemode.set-other";
+
+    // --- inspect ---
+    public static final String INSPECT_VIEWING = "core.inspect.viewing";
+
+    // --- teleport ---
+    public static final String TELEPORT_BAD_COORDINATES = "core.teleport.bad-coordinates";
+    public static final String TELEPORT_COORDINATES_OUT_OF_RANGE = "core.teleport.coordinates-out-of-range";
+    public static final String TELEPORT_UNKNOWN_WORLD = "core.teleport.unknown-world";
+    public static final String TELEPORT_CONFIRM_MASS = "core.teleport.confirm-mass";
+    public static final String TELEPORT_BROUGHT = "core.teleport.brought";
+    public static final String TELEPORT_FAILED = "core.teleport.failed";
+    public static final String TELEPORT_REFUSED = "core.teleport.refused";
+
+    // --- replay playback ---
+    public static final String REPLAY_INVALID_ID = "core.replay.invalid-id";
+    public static final String REPLAY_NEEDS_PACKETEVENTS = "core.replay.needs-packetevents";
+    public static final String REPLAY_NONE_PLAYING = "core.replay.none-playing";
+    public static final String REPLAY_NONE_RECORDED = "core.replay.none-recorded";
+    public static final String REPLAY_NONE_FOR_SUBJECT = "core.replay.none-for-subject";
+    public static final String REPLAY_WORLD_MISSING = "core.replay.world-missing";
+    public static final String REPLAY_WORLD_MISSING_CONTINUES = "core.replay.world-missing-continues";
+    public static final String REPLAY_STARTED = "core.replay.started";
+    public static final String REPLAY_PAUSED = "core.replay.paused";
+    public static final String REPLAY_RESUMED = "core.replay.resumed";
+    public static final String REPLAY_SPEED_SET = "core.replay.speed-set";
+    public static final String REPLAY_SEEKED = "core.replay.seeked";
+    public static final String REPLAY_STOPPED = "core.replay.stopped";
+
+    // --- anticheat review ---
+    public static final String ANTICHEAT_QUEUE_UNAVAILABLE = "core.anticheat.queue-unavailable";
+    public static final String ANTICHEAT_NONE_PENDING = "core.anticheat.none-pending";
+    public static final String ANTICHEAT_PENDING_HEADER = "core.anticheat.pending-header";
+    public static final String ANTICHEAT_BAD_VERDICT = "core.anticheat.bad-verdict";
+    public static final String ANTICHEAT_PENDING_NOT_A_VERDICT = "core.anticheat.pending-not-a-verdict";
+    public static final String ANTICHEAT_NOT_PENDING = "core.anticheat.not-pending";
+    public static final String ANTICHEAT_BAD_SELECTOR = "core.anticheat.bad-selector";
+    public static final String ANTICHEAT_UNKNOWN_PLAYER = "core.anticheat.unknown-player";
+    public static final String ANTICHEAT_NO_MATCH = "core.anticheat.no-match";
+    public static final String ANTICHEAT_MARKED = "core.anticheat.marked";
+    public static final String ANTICHEAT_VERDICT_FAILED = "core.anticheat.verdict-failed";
+    public static final String ANTICHEAT_BAD_DURATION = "core.anticheat.bad-duration";
+    public static final String ANTICHEAT_NO_FLAGS_IN_WINDOW = "core.anticheat.no-flags-in-window";
+    public static final String ANTICHEAT_PRECISION_HEADER = "core.anticheat.precision-header";
+    public static final String ANTICHEAT_PRECISION_UNAVAILABLE = "core.anticheat.precision-unavailable";
+
+    // --- drain ---
+    public static final String DRAIN_MODULE_DISABLED = "core.drain.module-disabled";
+    public static final String DRAIN_NONE_DRAINED = "core.drain.none-drained";
+    public static final String DRAIN_SERVER_DRAINING = "core.drain.server-draining";
+
+    // --- onboarding ---
+    public static final String ONBOARDING_UNKNOWN_STEP = "core.onboarding.unknown-step";
+    public static final String ONBOARDING_COMPLETE = "core.onboarding.complete";
+    public static final String ONBOARDING_STEP_COMPLETE = "core.onboarding.step-complete";
+    public static final String ONBOARDING_REMAINING = "core.onboarding.remaining";
+
+    // --- play again ---
+    public static final String PLAYAGAIN_LEADER_ONLY = "core.playagain.leader-only";
+    public static final String PLAYAGAIN_ENABLED = "core.playagain.enabled";
+    public static final String PLAYAGAIN_DISABLED = "core.playagain.disabled";
+
+    // --- queue (added alongside the existing queue keys) ---
+    public static final String QUEUE_TYPE_UNAVAILABLE = "core.queue.type-unavailable";
+    public static final String QUEUE_NO_ACCESS = "core.queue.no-access";
+    public static final String QUEUE_ALREADY_PLAYING = "core.queue.already-playing";
+
+    // --- reports ---
+    public static final String REPORTS_UNKNOWN_VERDICT = "core.reports.unknown-verdict";
 }
