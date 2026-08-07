@@ -147,6 +147,7 @@ core:
     closed: "<prefix><green>Report #<id> closed.</green>"
     close-not-found: "<prefix><red>No open report #<id>.</red>"
     close-broadcast: "<prefix><gray>Report <white>#<id></white> closed by <white><actor></white>.</gray>"
+    unknown-verdict: "<prefix><red>Unknown report verdict. Use: <yellow>actioned</yellow>, <yellow>no_action</yellow>, <yellow>duplicate</yellow>, <yellow>invalid</yellow> or <yellow>abuse</yellow>.</red>"
 
   friends:
     # <player> throughout unless noted — no prefix on any friends line
@@ -318,6 +319,10 @@ core:
     list-header: "<prefix><gold>Queues:</gold>"
     list-line: "<prefix><gray> - <white><type></white>: <yellow><size></yellow> waiting, <green><servers></green> server(s) ready</gray>"
     list-empty: "<prefix><gray>No active queues.</gray>"
+    type-unavailable: "<prefix><red>That queue type is unavailable.</red>"
+    no-access: "<prefix><red>You don't have access to the queue.</red>"
+    # <type>
+    already-playing: "<prefix><yellow>You are already playing <white><type></white>.</yellow>"
     # Live action-bar shown while waiting (no <prefix> — action bars are compact). <dots> animates during cold-start.
     actionbar:
       starting: "<gray>Starting a <white><type></white> server for you<yellow><dots></yellow> <dark_gray>(#<pos>/<size>)</dark_gray>"
@@ -509,3 +514,105 @@ core:
     target-not-found: "<prefix><red>Player <white><target></white> has never joined the network.</red>"
     bad-amount: "<prefix><red>Enter a whole number greater than zero.</red>"
     error: "<prefix><red>That didn't work — try again.</red>"
+
+  # ---------------------------------------------------------------------------
+  # Shared command feedback.
+  #
+  # Several modules each hardcoded their own copy of these lines, so the wording
+  # had already drifted ("You can't change others' gamemode." vs "You can't do
+  # that to others."). One key keeps them identical everywhere.
+  # ---------------------------------------------------------------------------
+  common:
+    no-permission: "<prefix><red>You don't have permission.</red>"
+    no-permission-others: "<prefix><red>You can't do that to others.</red>"
+    players-only: "<prefix><red>In-game only.</red>"
+    console-needs-player: "<prefix><yellow>Console must specify a player.</yellow>"
+    # <target>
+    player-not-online: "<prefix><red><white><target></white> isn't online on this server.</red>"
+    # <usage> — the whole usage string, e.g. "/tp <player> [target]"
+    usage: "<prefix><yellow>Usage: <white><usage></white></yellow>"
+
+  gamemode:
+    # <mode>
+    set-self: "<prefix><green>Gamemode set to <white><mode></white>.</green>"
+    # <target>, <mode>
+    set-other: "<prefix><green>Set <white><target></white>'s gamemode to <white><mode></white>.</green>"
+
+  inspect:
+    # <target>, <what> — "inventory" or "ender chest"
+    viewing: "<prefix><green>Viewing <white><target></white>'s <what>.</green>"
+
+  teleport:
+    bad-coordinates: "<prefix><red>Coordinates must be numbers.</red>"
+    # <max>
+    coordinates-out-of-range: "<prefix><red>Coordinates must be within ±<max>.</red>"
+    # <world>
+    unknown-world: "<prefix><red>Unknown world '<white><world></white>'.</red>"
+    # <count> — guards a mass teleport that would move people who did not ask for it
+    confirm-mass: "<prefix><yellow>This teleports <white><count></white> other player(s). Run it again to confirm.</yellow>"
+    # <count>
+    brought: "<prefix><green>Teleported <white><count></white> player(s) to you.</green>"
+    # <error>
+    failed: "<prefix><red>Teleport failed: <error></red>"
+    refused: "<prefix><red>Teleport was refused (the destination may be unloadable).</red>"
+
+  replay:
+    invalid-id: "<prefix><red>Invalid replay id.</red>"
+    needs-packetevents: "<prefix><red>Replay playback needs the PacketEvents plugin — avatars are packet-rendered.</red>"
+    none-playing: "<prefix><red>You have no replay playing. Use <yellow>/bloxenguard replay <id></yellow>.</red>"
+    none-recorded: "<prefix><gray>No replays recorded yet.</gray>"
+    # <subject>
+    none-for-subject: "<prefix><gray>No indexed replays for <white><subject></white> on this server.</gray>"
+    # <id>, <world>
+    world-missing: "<prefix><red>Replay <white><id></white> was recorded in world '<white><world></white>', which is not loaded.</red>"
+    world-missing-continues: "<prefix><yellow>⚠ Replay <white><id></white> continues in world '<white><world></white>', which is not loaded.</yellow>"
+    # <id>, <moves>, <duration>
+    started: "<prefix><green>▶ Replay <white><id></white> — <moves> move samples, <duration>.</green>"
+    # <seconds>
+    paused: "<prefix><gray>⏸ Paused at <seconds>s.</gray>"
+    resumed: "<prefix><gray>▶ Resumed.</gray>"
+    # <speed>
+    speed-set: "<prefix><gray>Speed set to x<speed>.</gray>"
+    # <seconds>
+    seeked: "<prefix><gray>Seeked to <seconds>s.</gray>"
+    # <id>, <reason>
+    stopped: "<prefix><gray>■ Replay <white><id></white> <reason>.</gray>"
+
+  anticheat:
+    queue-unavailable: "<prefix><red>Unable to load the anticheat review queue.</red>"
+    none-pending: "<prefix><gray>No pending anticheat flags.</gray>"
+    # <count>
+    pending-header: "<prefix><gold>Pending anticheat review (<count>):</gold>"
+    bad-verdict: "<prefix><red>Use <yellow>confirmed</yellow>, <yellow>fp</yellow>, <yellow>false_positive</yellow> or <yellow>inconclusive</yellow>.</red>"
+    pending-not-a-verdict: "<prefix><red>Pending is not a review verdict.</red>"
+    not-pending: "<prefix><red>That flag is not pending.</red>"
+    bad-selector: "<prefix><red>Use a flag id or <yellow>player:check</yellow>.</red>"
+    # <target>
+    unknown-player: "<prefix><red>Unknown player: <white><target></white></red>"
+    no-match: "<prefix><gray>No pending flags matched <white><target></white>.</gray>"
+    # <count>, <verdict>
+    marked: "<prefix><green>Marked <white><count></white> flag(s) as <white><verdict></white>.</green>"
+    verdict-failed: "<prefix><red>Unable to complete the verdict for <white><target></white>.</red>"
+    bad-duration: "<prefix><red>Use a finite duration such as <yellow>7d</yellow>.</red>"
+    no-flags-in-window: "<prefix><gray>No anticheat flags in that window.</gray>"
+    # <window>
+    precision-header: "<prefix><gold>Anticheat precision for <window>:</gold>"
+    precision-unavailable: "<prefix><red>Unable to load anticheat precision.</red>"
+
+  drain:
+    module-disabled: "<prefix><red>Drain module is disabled.</red>"
+    none-drained: "<prefix><green>No servers are drained.</green>"
+    # shown to a player who tries to join a draining server
+    server-draining: "<prefix><yellow>That server is currently draining — try another.</yellow>"
+
+  onboarding:
+    unknown-step: "<prefix><yellow>Unknown or already completed onboarding step.</yellow>"
+    complete: "<prefix><green>Onboarding complete. Thanks for getting started!</green>"
+    step-complete: "<prefix><green>Onboarding step complete.</green>"
+    # <steps>
+    remaining: "<prefix><gray>Onboarding: <white><steps></white></gray>"
+
+  playagain:
+    leader-only: "<prefix><yellow>Your party leader controls Play Again.</yellow>"
+    enabled: "<prefix><green>Play Again auto-requeue enabled.</green>"
+    disabled: "<prefix><yellow>Play Again auto-requeue disabled.</yellow>"

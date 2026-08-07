@@ -84,6 +84,26 @@ class MessageServiceTest {
      * <p>Checks the rendered output rather than the raw YAML, because that is what a player sees, and
      * it stays true regardless of how the template was authored.
      */
+    /**
+     * Every constant must resolve. A key that exists in Java but not in the YAML is the worst kind of
+     * failure here: it compiles, it ships, and it reaches players as a missing-message placeholder.
+     */
+    @Test
+    void everyDeclaredKeyExistsInTheCatalogue() throws Exception {
+        MessageService service = service(null);
+        List<String> missing = new java.util.ArrayList<>();
+        for (java.lang.reflect.Field field : MessageKeys.class.getDeclaredFields()) {
+            if (field.getType() != String.class || !java.lang.reflect.Modifier.isStatic(field.getModifiers())) {
+                continue;
+            }
+            String key = (String) field.get(null);
+            if (!service.has(key)) {
+                missing.add(field.getName() + " -> " + key);
+            }
+        }
+        assertTrue(missing.isEmpty(), "MessageKeys constants with no entry in core.yml: " + missing);
+    }
+
     @Test
     void noTemplateLeaksLegacyColourCodes() throws Exception {
         MessageService service = service(null);
