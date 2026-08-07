@@ -519,4 +519,23 @@ public final class MessageKeys {
 
     // --- reports ---
     public static final String REPORTS_UNKNOWN_VERDICT = "core.reports.unknown-verdict";
+
+    // --- replay, load failures ---
+    public static final String REPLAY_NOT_FOUND = "core.replay.not-found";
+    public static final String REPLAY_READ_FAILED = "core.replay.read-failed";
+    public static final String REPLAY_CORRUPT = "core.replay.corrupt";
+    public static final String REPLAY_EMPTY = "core.replay.empty";
+
+    // --- guard (recording and playback gates) ---
+    public static final String GUARD_NO_PERMISSION_RECORD = "core.guard.no-permission-record";
+    public static final String GUARD_RECORDER_DISABLED = "core.guard.recorder-disabled";
+    public static final String GUARD_PLAYBACK_PLAYERS_ONLY = "core.guard.playback-players-only";
+    public static final String GUARD_NO_PERMISSION_WATCH = "core.guard.no-permission-watch";
+
+    // --- suspects ---
+    public static final String SUSPECTS_PLAYERS_ONLY = "core.suspects.players-only";
+
+    // --- vitals (/heal, /feed) ---
+    public static final String VITALS_HEALED = "core.vitals.healed";
+    public static final String VITALS_FED = "core.vitals.fed";
 }
