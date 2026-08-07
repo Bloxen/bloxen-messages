@@ -32,12 +32,26 @@ public final class MessageCatalog {
     private final List<String> defaultResources;
     /** Optional on-disk overrides layered over the defaults; {@code null} to disable. */
     private final Path overrideFile;
+    /**
+     * Optional cache of a remotely-fetched catalogue (see {@link RemoteCatalogSource}), layered between
+     * the bundled defaults and {@link #overrideFile}. Network-wide copy sits above the jar's defaults;
+     * the operator's local file still wins, so one server can always be tweaked in isolation.
+     */
+    private final Path remoteCacheFile;
 
     /** Flat dotted-key -> value (String or {@code List<String>}). Swapped wholesale on reload. */
     private volatile Map<String, Object> entries = Map.of();
 
     public MessageCatalog(List<String> defaultResources, Path overrideFile) {
+        this(defaultResources, null, overrideFile);
+    }
+
+    /**
+     * @param remoteCacheFile cache written by {@link RemoteCatalogSource}, or {@code null} for local-only
+     */
+    public MessageCatalog(List<String> defaultResources, Path remoteCacheFile, Path overrideFile) {
         this.defaultResources = List.copyOf(defaultResources);
+        this.remoteCacheFile = remoteCacheFile;
         this.overrideFile = overrideFile;
     }
 
@@ -55,6 +69,7 @@ public final class MessageCatalog {
                 LOG.log(System.Logger.Level.ERROR, "Failed to read bundled catalog " + resource, e);
             }
         }
+        layer(remoteCacheFile, merged, "remote catalog cache");
         if (overrideFile != null && Files.isReadable(overrideFile)) {
             try (InputStream in = Files.newInputStream(overrideFile)) {
                 flatten(new Yaml().load(in), "", merged); // overrides shadow defaults for the same key
@@ -92,6 +107,23 @@ public final class MessageCatalog {
 
     public boolean has(String key) {
         return entries.containsKey(key);
+    }
+
+    /**
+     * Layers one optional on-disk file over what is already merged.
+     *
+     * <p>A broken file is logged and skipped rather than thrown: the whole point of layering is that a
+     * bad edit costs you that layer, not every message on the server.
+     */
+    private static void layer(Path file, Map<String, Object> merged, String what) {
+        if (file == null || !Files.isReadable(file)) {
+            return;
+        }
+        try (InputStream in = Files.newInputStream(file)) {
+            flatten(new Yaml().load(in), "", merged);
+        } catch (Exception e) {
+            LOG.log(System.Logger.Level.ERROR, "Ignoring unreadable " + what + " " + file, e);
+        }
     }
 
     /** Recursively flattens a parsed YAML node into {@code out} under dotted keys. */
