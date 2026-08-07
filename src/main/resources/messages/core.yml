@@ -557,6 +557,12 @@ core:
     refused: "<prefix><red>Teleport was refused (the destination may be unloadable).</red>"
 
   replay:
+    # <id>
+    not-found: "<prefix><red>No replay <white><id></white>. Use <yellow>/bloxenguard replay list</yellow>.</red>"
+    # <error>
+    read-failed: "<prefix><red>Failed to read replay: <error></red>"
+    corrupt: "<prefix><red>Corrupt replay: <error></red>"
+    empty: "<prefix><red>That replay is empty.</red>"
     invalid-id: "<prefix><red>Invalid replay id.</red>"
     needs-packetevents: "<prefix><red>Replay playback needs the PacketEvents plugin — avatars are packet-rendered.</red>"
     none-playing: "<prefix><red>You have no replay playing. Use <yellow>/bloxenguard replay <id></yellow>.</red>"
@@ -616,3 +622,16 @@ core:
     leader-only: "<prefix><yellow>Your party leader controls Play Again.</yellow>"
     enabled: "<prefix><green>Play Again auto-requeue enabled.</green>"
     disabled: "<prefix><yellow>Play Again auto-requeue disabled.</yellow>"
+
+  guard:
+    no-permission-record: "<prefix><red>You don't have permission to record players.</red>"
+    recorder-disabled: "<prefix><red>The replay recorder is disabled.</red>"
+    playback-players-only: "<prefix><red>Replay playback is in-game only.</red>"
+    no-permission-watch: "<prefix><red>You don't have permission to watch replays.</red>"
+
+  suspects:
+    players-only: "<prefix><red>The suspects GUI is in-game only.</red>"
+
+  vitals:
+    healed: "<prefix><green>You have been healed.</green>"
+    fed: "<prefix><green>You have been fed.</green>"
