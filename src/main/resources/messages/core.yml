@@ -12,7 +12,12 @@
 # ---------------------------------------------------------------------------
 core:
   # Network-wide prefix (migrated from BloxenCore config.yml general.prefix).
-  prefix: "&f &#33dd99&lC&#22deab&lO&#11debd&lR&#00dfcf&lE &7•"
+  #
+  # MiniMessage only — this catalogue is deserialized by MiniMessage and nothing here handles legacy
+  # '&' codes, so an '&'-coded value renders as literal text in front of all 165 prefixed messages.
+  # The per-letter ramp #33dd99 -> #00dfcf is what a 4-stop gradient over 4 letters produces anyway.
+  # Keep the trailing space: templates start straight after <prefix>.
+  prefix: "<b><gradient:#33dd99:#00dfcf>CORE</gradient></b> <gray>•</gray> "
 
   staffchat:
     # The staff-chat line itself — intentionally no <prefix>. (migrated from staffchat.yml)
