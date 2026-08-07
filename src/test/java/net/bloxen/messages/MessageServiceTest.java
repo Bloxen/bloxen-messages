@@ -85,16 +85,32 @@ class MessageServiceTest {
      * it stays true regardless of how the template was authored.
      */
     @Test
-    void noTemplateLeaksLegacyColourCodes() {
+    void noTemplateLeaksLegacyColourCodes() throws Exception {
         MessageService service = service(null);
-        for (String key : List.of(MessageKeys.MESSAGING_MUTED, MessageKeys.STAFFCHAT_FORMAT)) {
-            String out = words(service.render(key,
+        int checked = 0;
+
+        // Every key the catalogue declares, not a sample: this library is pinned and shared, so one bad
+        // value ships to the whole network at once. Keys MessageKeys names but core.yml does not carry
+        // are skipped — the proxy legitimately ships some in its own overlay files.
+        for (java.lang.reflect.Field field : MessageKeys.class.getDeclaredFields()) {
+            if (field.getType() != String.class || !java.lang.reflect.Modifier.isStatic(field.getModifiers())) {
+                continue;
+            }
+            String key = (String) field.get(null);
+            if (!service.has(key)) {
+                continue;
+            }
+            checked++;
+            for (Component line : service.renderList(key,
                     Placeholders.of("server", "lobby-1"),
                     Placeholders.of("sender", "Notch"),
-                    Placeholders.of("message", "hello team")));
-            assertFalse(LEGACY_CODE.matcher(out).find(),
-                    key + " renders an unparsed legacy colour code — MiniMessage does not read '&': " + out);
+                    Placeholders.of("message", "hello team"))) {
+                String out = words(line);
+                assertFalse(LEGACY_CODE.matcher(out).find(),
+                        key + " renders an unparsed legacy colour code — MiniMessage does not read '&': " + out);
+            }
         }
+        assertTrue(checked > 50, "expected to sweep the whole catalogue, only saw " + checked + " keys");
     }
 
     /** A legacy colour/format code, including the hex form {@code &#rrggbb}. */
