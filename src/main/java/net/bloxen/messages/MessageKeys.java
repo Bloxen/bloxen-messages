@@ -392,4 +392,50 @@ public final class MessageKeys {
     public static final String MAIL_CLEARED = "core.mail.cleared";
     public static final String MAIL_NEW_MAIL = "core.mail.new-mail";
     public static final String MAIL_UNREAD_ON_JOIN = "core.mail.unread-on-join";
+
+    // --- cosmetics ---
+    public static final String COSMETICS_PLAYERS_ONLY = "core.cosmetics.players-only";
+    public static final String COSMETICS_LIST_HEADER = "core.cosmetics.list-header";
+    public static final String COSMETICS_LIST_CATEGORY = "core.cosmetics.list-category";
+    public static final String COSMETICS_LIST_ENTRY = "core.cosmetics.list-entry";
+    public static final String COSMETICS_OWNED_STATUS = "core.cosmetics.owned-status";
+    public static final String COSMETICS_LOCKED_STATUS = "core.cosmetics.locked-status";
+    public static final String COSMETICS_EQUIPPED_STATUS = "core.cosmetics.equipped-status";
+    public static final String COSMETICS_EQUIPPED = "core.cosmetics.equipped";
+    public static final String COSMETICS_ALREADY_EQUIPPED = "core.cosmetics.already-equipped";
+    public static final String COSMETICS_UNEQUIPPED = "core.cosmetics.unequipped";
+    public static final String COSMETICS_NOT_EQUIPPED = "core.cosmetics.not-equipped";
+    public static final String COSMETICS_UNKNOWN = "core.cosmetics.unknown";
+    public static final String COSMETICS_UNKNOWN_CATEGORY = "core.cosmetics.unknown-category";
+    public static final String COSMETICS_NO_PERMISSION = "core.cosmetics.no-permission";
+    public static final String COSMETICS_TARGET_NOT_FOUND = "core.cosmetics.target-not-found";
+    public static final String COSMETICS_ADMIN_GRANTED = "core.cosmetics.admin-granted";
+    public static final String COSMETICS_ADMIN_ALREADY_OWNED = "core.cosmetics.admin-already-owned";
+    public static final String COSMETICS_ADMIN_REVOKED = "core.cosmetics.admin-revoked";
+    public static final String COSMETICS_ADMIN_NOT_OWNED = "core.cosmetics.admin-not-owned";
+    public static final String COSMETICS_ERROR = "core.cosmetics.error";
+    // Phase G2 — Blox purchase path
+    public static final String COSMETICS_PRICE_STATUS = "core.cosmetics.price-status";
+    public static final String COSMETICS_BOUGHT = "core.cosmetics.bought";
+    public static final String COSMETICS_BUY_INSUFFICIENT = "core.cosmetics.buy-insufficient";
+    public static final String COSMETICS_NOT_FOR_SALE = "core.cosmetics.not-for-sale";
+    public static final String COSMETICS_ALREADY_OWNED = "core.cosmetics.already-owned";
+
+    // --- crates ---
+    public static final String CRATES_PLAYERS_ONLY = "core.crates.players-only";
+    public static final String CRATES_LIST_HEADER = "core.crates.list-header";
+    public static final String CRATES_LIST_ENTRY = "core.crates.list-entry";
+    public static final String CRATES_ODDS_HEADER = "core.crates.odds-header";
+    public static final String CRATES_ODDS_ENTRY = "core.crates.odds-entry";
+    public static final String CRATES_UNKNOWN = "core.crates.unknown";
+    public static final String CRATES_NO_KEY = "core.crates.no-key";
+    public static final String CRATES_EMPTY_CRATE = "core.crates.empty-crate";
+    public static final String CRATES_OPENED = "core.crates.opened";
+    public static final String CRATES_HISTORY_HEADER = "core.crates.history-header";
+    public static final String CRATES_HISTORY_ENTRY = "core.crates.history-entry";
+    public static final String CRATES_HISTORY_EMPTY = "core.crates.history-empty";
+    public static final String CRATES_ADMIN_GAVE_KEY = "core.crates.admin-gave-key";
+    public static final String CRATES_TARGET_NOT_FOUND = "core.crates.target-not-found";
+    public static final String CRATES_BAD_AMOUNT = "core.crates.bad-amount";
+    public static final String CRATES_ERROR = "core.crates.error";
 }

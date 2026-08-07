@@ -12,7 +12,12 @@
 # ---------------------------------------------------------------------------
 core:
   # Network-wide prefix (migrated from BloxenCore config.yml general.prefix).
-  prefix: "&f &#33dd99&lC&#22deab&lO&#11debd&lR&#00dfcf&lE &7•"
+  #
+  # MiniMessage only — this catalogue is deserialized by MiniMessage and nothing here handles legacy
+  # '&' codes, so an '&'-coded value renders as literal text in front of all 165 prefixed messages.
+  # The per-letter ramp #33dd99 -> #00dfcf is what a 4-stop gradient over 4 letters produces anyway.
+  # Keep the trailing space: templates start straight after <prefix>.
+  prefix: "<b><gradient:#33dd99:#00dfcf>CORE</gradient></b> <gray>•</gray> "
 
   staffchat:
     # The staff-chat line itself — intentionally no <prefix>. (migrated from staffchat.yml)
@@ -449,3 +454,58 @@ core:
     cleared: "<prefix><yellow>Cleared <white><count></white> mail(s).</yellow>"
     new-mail: "<prefix><gold>✉ New mail from <white><sender></white>! Use <yellow>/mail read</yellow>.</gold>"
     unread-on-join: "<prefix><gold>✉ You have <white><count></white> unread mail. Use <yellow>/mail read</yellow>.</gold>"
+
+  cosmetics:
+    players-only: "<red>Only players can use cosmetics.</red>"
+    # list output — no prefix. <category>, <id>, <cosmetic> (component), <status> (component)
+    list-header: "<gold><bold>── Cosmetics ──</bold></gold>"
+    list-category: "<yellow><category></yellow>"
+    list-entry: "<gray>• <yellow><id></yellow> <cosmetic> <status></gray>"
+    owned-status: "<green>(owned)</green>"
+    locked-status: "<red>(locked)</red>"
+    equipped-status: "<aqua>(equipped)</aqua>"
+    # <cosmetic> (component)
+    equipped: "<prefix><green>Equipped <cosmetic>.</green>"
+    already-equipped: "<prefix><yellow>You already have <cosmetic> equipped.</yellow>"
+    # <category>
+    unequipped: "<prefix><yellow>Unequipped your <category>.</yellow>"
+    not-equipped: "<prefix><red>You don't have anything equipped in that category.</red>"
+    unknown: "<prefix><red>Unknown cosmetic <white><id></white>. Use <yellow>/cosmetics</yellow> to list them.</red>"
+    unknown-category: "<prefix><red>Unknown cosmetic category <white><category></white>.</red>"
+    no-permission: "<prefix><red>You don't own that cosmetic.</red>"
+    target-not-found: "<prefix><red>Player <white><target></white> has never joined the network.</red>"
+    # <cosmetic> (component), <target>
+    admin-granted: "<prefix><green>Granted <cosmetic> to <white><target></white>.</green>"
+    admin-already-owned: "<prefix><red><white><target></white> already owns <cosmetic>.</red>"
+    admin-revoked: "<prefix><green>Revoked <cosmetic> from <white><target></white>.</green>"
+    admin-not-owned: "<prefix><red><white><target></white> doesn't own <cosmetic>.</red>"
+    error: "<prefix><red>That didn't work — try again.</red>"
+    # Phase G2 — Blox purchase path. <price> is pre-formatted (e.g. "500 Blox").
+    price-status: "<yellow>(<price>)</yellow>"
+    bought: "<prefix><green>Bought <cosmetic> for <price>.</green>"
+    buy-insufficient: "<prefix><red>You need <price> to buy <cosmetic>.</red>"
+    not-for-sale: "<prefix><red><cosmetic> isn't for sale.</red>"
+    already-owned: "<prefix><yellow>You already own <cosmetic>.</yellow>"
+
+  crates:
+    players-only: "<red>Only players can use crates.</red>"
+    # list output — no prefix. <id>, <crate> (component), <keys>
+    list-header: "<gold><bold>── Crates ──</bold></gold>"
+    list-entry: "<gray>• <yellow><id></yellow> <crate> <dark_gray>(<keys> keys)</dark_gray></gray>"
+    # odds output — no prefix. <crate> (component) for header; <cosmetic> (component), <percent> for entries
+    odds-header: "<gold>── Odds: <crate> ──</gold>"
+    odds-entry: "<gray>• <cosmetic> <dark_gray>(<percent>%)</dark_gray></gray>"
+    unknown: "<prefix><red>Unknown crate <white><id></white>. Use <yellow>/crates</yellow> to list them.</red>"
+    no-key: "<prefix><red>You don't have a key for <crate>.</red>"
+    empty-crate: "<prefix><red><crate> has no rewards configured — tell staff.</red>"
+    # <cosmetic> (component)
+    opened: "<prefix><green>You opened <crate> and won <cosmetic>!</green>"
+    history-header: "<gold>── Crate History ──</gold>"
+    # <crate> (component), <cosmetic> (component), <ago>
+    history-entry: "<gray>[<white><ago> ago</white>] <crate> <dark_gray>→</dark_gray> <cosmetic></gray>"
+    history-empty: "<prefix><gray>You haven't opened any crates yet.</gray>"
+    # <target>, <amount>, <crate> (component)
+    admin-gave-key: "<prefix><green>Gave <white><target></white> <amount> key(s) for <crate>.</green>"
+    target-not-found: "<prefix><red>Player <white><target></white> has never joined the network.</red>"
+    bad-amount: "<prefix><red>Enter a whole number greater than zero.</red>"
+    error: "<prefix><red>That didn't work — try again.</red>"
