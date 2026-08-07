@@ -12,7 +12,7 @@
 # ---------------------------------------------------------------------------
 core:
   # Network-wide prefix (migrated from BloxenCore config.yml general.prefix).
-  prefix: "<gradient:#5e9bff:#a86bff><bold>Bloxen</bold></gradient> <dark_gray>»</dark_gray> "
+  prefix: "&f &#33dd99&lC&#22deab&lO&#11debd&lR&#00dfcf&lE &7•"
 
   staffchat:
     # The staff-chat line itself — intentionally no <prefix>. (migrated from staffchat.yml)
