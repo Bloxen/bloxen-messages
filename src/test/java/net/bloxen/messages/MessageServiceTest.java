@@ -76,6 +76,28 @@ class MessageServiceTest {
         assertTrue(out.contains("can't send private messages"), out);
     }
 
+    /** Global chat hands over the rank of the writer as {@code <prefix>}; the branding must not replace it. */
+    @Test
+    void aPrefixFromTheCallerWinsOverTheNetworkPrefix() {
+        String out = words(service(null).render(MessageKeys.GLOBALCHAT_FORMAT,
+                Placeholders.component("prefix", Component.text("[Admin] ")),
+                Placeholders.of("suffix", ""),
+                Placeholders.of("player", "Notch"),
+                Placeholders.of("message", "hello")));
+        assertEquals("[G] [Admin] Notch » hello", out);
+    }
+
+    /** The other half: a player without a rank gets no prefix at all, not the branding. */
+    @Test
+    void anEmptyPrefixFromTheCallerStaysEmpty() {
+        String out = words(service(null).render(MessageKeys.GLOBALCHAT_FORMAT,
+                Placeholders.component("prefix", Component.empty()),
+                Placeholders.of("suffix", ""),
+                Placeholders.of("player", "Notch"),
+                Placeholders.of("message", "hello")));
+        assertEquals("[G] Notch » hello", out);
+    }
+
     /**
      * The catalogue is deserialized by MiniMessage and nothing handles legacy {@code &} codes, so an
      * {@code &}-coded value is not a styling choice — it reaches players as literal text. The prefix is
