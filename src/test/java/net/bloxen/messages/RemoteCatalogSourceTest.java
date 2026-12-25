@@ -138,4 +138,25 @@ class RemoteCatalogSourceTest {
         assertEquals(RemoteCatalogSource.Result.FAILED, source(cache).accept(body));
         assertFalse(Files.exists(cache));
     }
+
+    @Test
+    void aDownloadThatStallsHalfwayFailsAfterTheTimeout(@org.junit.jupiter.api.io.TempDir Path dir) throws Exception {
+        var server = com.sun.net.httpserver.HttpServer.create(
+                new java.net.InetSocketAddress(java.net.InetAddress.getLoopbackAddress(), 0), 0);
+        server.createContext("/", exchange -> {
+            exchange.sendResponseHeaders(200, 1000);
+            exchange.getResponseBody().write(GOOD);
+            exchange.getResponseBody().flush(); // the rest never comes
+        });
+        server.start();
+        try {
+            RemoteCatalogSource s = new RemoteCatalogSource(
+                    URI.create("http://127.0.0.1:" + server.getAddress().getPort() + "/core.yml"),
+                    dir.resolve("remote.yml"), Duration.ofSeconds(1));
+            assertEquals(RemoteCatalogSource.Result.FAILED,
+                    org.junit.jupiter.api.Assertions.assertTimeoutPreemptively(Duration.ofSeconds(10), s::fetch));
+        } finally {
+            server.stop(0);
+        }
+    }
 }
