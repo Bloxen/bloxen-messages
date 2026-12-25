@@ -129,4 +129,34 @@ class RemoteCatalogSourceTest {
         assertTrue(catalog.has(MessageKeys.MESSAGING_MUTED),
                 "with nothing cached the bundled defaults must still load");
     }
+
+    /** Velocity ships SnakeYAML 1.33, whose default loader builds any Java class a document names. */
+    @Test
+    void aBodyThatNamesAJavaClassIsRejected(@org.junit.jupiter.api.io.TempDir Path dir) {
+        Path cache = dir.resolve("remote.yml");
+        byte[] body = "core:\n  prefix: !!java.util.concurrent.atomic.AtomicInteger [7]\n".getBytes(StandardCharsets.UTF_8);
+        assertEquals(RemoteCatalogSource.Result.FAILED, source(cache).accept(body));
+        assertFalse(Files.exists(cache));
+    }
+
+    @Test
+    void aDownloadThatStallsHalfwayFailsAfterTheTimeout(@org.junit.jupiter.api.io.TempDir Path dir) throws Exception {
+        var server = com.sun.net.httpserver.HttpServer.create(
+                new java.net.InetSocketAddress(java.net.InetAddress.getLoopbackAddress(), 0), 0);
+        server.createContext("/", exchange -> {
+            exchange.sendResponseHeaders(200, 1000);
+            exchange.getResponseBody().write(GOOD);
+            exchange.getResponseBody().flush(); // the rest never comes
+        });
+        server.start();
+        try {
+            RemoteCatalogSource s = new RemoteCatalogSource(
+                    URI.create("http://127.0.0.1:" + server.getAddress().getPort() + "/core.yml"),
+                    dir.resolve("remote.yml"), Duration.ofSeconds(1));
+            assertEquals(RemoteCatalogSource.Result.FAILED,
+                    org.junit.jupiter.api.Assertions.assertTimeoutPreemptively(Duration.ofSeconds(10), s::fetch));
+        } finally {
+            server.stop(0);
+        }
+    }
 }

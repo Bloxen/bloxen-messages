@@ -72,11 +72,11 @@ public final class MiniMessageMessageService implements MessageService {
         if (prefix == null) {
             return caller;
         }
-        // Caller placeholders FIRST so an explicit <prefix> from a call site wins over the auto network
-        // prefix (e.g. globalchat uses <prefix> for the sender's LuckPerms prefix). The network prefix is
-        // the fallback for the common case where a template just wants the branding. Trusted admin copy, so
-        // parse it (it carries gradients/formatting).
-        return TagResolver.resolver(caller, Placeholder.parsed("prefix", prefix));
+        // Caller placeholders LAST: MiniMessage lets the later of two resolvers with the same tag win, so an
+        // explicit <prefix> from a call site beats the auto network prefix (e.g. globalchat uses <prefix>
+        // for the sender's LuckPerms prefix). The network prefix is the fallback for the common case where a
+        // template just wants the branding. Trusted admin copy, so parse it (it carries gradients/formatting).
+        return TagResolver.resolver(Placeholder.parsed("prefix", prefix), caller);
     }
 
     private Component missing(String key) {

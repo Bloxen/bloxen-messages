@@ -1,7 +1,5 @@
 package net.bloxen.messages;
 
-import org.yaml.snakeyaml.Yaml;
-
 import java.io.InputStream;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -13,6 +11,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.time.Duration;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Pulls the catalogue from a URL — the repo copy, typically — into a local cache file that
@@ -78,7 +77,14 @@ public final class RemoteCatalogSource {
                     .GET()
                     .build();
 
-            HttpResponse<byte[]> response = client.send(request, HttpResponse.BodyHandlers.ofByteArray());
+            // The timeout of the request ends at the headers; this one also covers a body that stalls.
+            var pending = client.sendAsync(request, HttpResponse.BodyHandlers.ofByteArray());
+            HttpResponse<byte[]> response;
+            try {
+                response = pending.get(timeout.toMillis(), TimeUnit.MILLISECONDS);
+            } finally {
+                pending.cancel(true); // or closing the client waits for the download anyway
+            }
             if (response.statusCode() != 200) {
                 LOG.log(System.Logger.Level.WARNING,
                         "Remote catalog fetch returned HTTP {0} from {1}; keeping the cached copy",
@@ -112,7 +118,7 @@ public final class RemoteCatalogSource {
         }
         // Parse before writing: a half-written or HTML error page must never become the catalogue.
         try {
-            Object parsed = new Yaml().load(new String(body, StandardCharsets.UTF_8));
+            Object parsed = MessageCatalog.yaml().load(new String(body, StandardCharsets.UTF_8));
             if (!(parsed instanceof Map<?, ?> map) || map.isEmpty()) {
                 LOG.log(System.Logger.Level.WARNING,
                         "Remote catalog from {0} did not parse as a non-empty YAML map; keeping the cached copy", url);
