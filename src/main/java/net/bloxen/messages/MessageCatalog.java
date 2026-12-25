@@ -135,6 +135,10 @@ public final class MessageCatalog {
                         : prefix + "." + entry.getKey();
                 flatten(entry.getValue(), key, out);
             }
+        } else if (String.valueOf(node).indexOf('\u00a7') >= 0) {
+            // MiniMessage throws on a section sign, on every render: keep the line of the layer below instead.
+            LOG.log(System.Logger.Level.ERROR,
+                    "Ignoring {0}: it has legacy section-sign codes, use MiniMessage tags", prefix);
         } else if (node != null && !prefix.isEmpty()) {
             out.put(prefix, node); // leaf: String or List<String>
         }

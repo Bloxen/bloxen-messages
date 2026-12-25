@@ -196,4 +196,26 @@ class MessageServiceTest {
         assertTrue(out.contains("missing message"), out);
         assertTrue(out.contains("core.does.not.exist"), out);
     }
+
+    /** MiniMessage throws on a section sign, and a ban screen that throws lets the banned player in. */
+    @Test
+    void anOverrideWithSectionCodesFallsBackToTheDefault() throws Exception {
+        Path override = Files.createTempFile("bloxen-msg-override", ".yml");
+        Files.writeString(override, """
+                core:
+                  prefix: "\u00a7a[Bloxen] "
+                  punishments:
+                    ban-screen: "\u00a7cYou are banned: <reason>"
+                  messaging:
+                    muted: "<prefix>Custom muted line."
+                """);
+        try {
+            MessageService service = service(override);
+            assertEquals("CORE • Custom muted line.", words(service.render(MessageKeys.MESSAGING_MUTED)));
+            assertTrue(words(service.render("core.punishments.ban-screen", Placeholders.of("reason", "xray")))
+                    .contains("You are banned from the network"));
+        } finally {
+            Files.deleteIfExists(override);
+        }
+    }
 }
