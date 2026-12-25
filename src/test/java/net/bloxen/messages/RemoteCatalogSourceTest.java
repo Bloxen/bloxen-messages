@@ -129,4 +129,13 @@ class RemoteCatalogSourceTest {
         assertTrue(catalog.has(MessageKeys.MESSAGING_MUTED),
                 "with nothing cached the bundled defaults must still load");
     }
+
+    /** Velocity ships SnakeYAML 1.33, whose default loader builds any Java class a document names. */
+    @Test
+    void aBodyThatNamesAJavaClassIsRejected(@org.junit.jupiter.api.io.TempDir Path dir) {
+        Path cache = dir.resolve("remote.yml");
+        byte[] body = "core:\n  prefix: !!java.util.concurrent.atomic.AtomicInteger [7]\n".getBytes(StandardCharsets.UTF_8);
+        assertEquals(RemoteCatalogSource.Result.FAILED, source(cache).accept(body));
+        assertFalse(Files.exists(cache));
+    }
 }

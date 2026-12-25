@@ -1,6 +1,8 @@
 package net.bloxen.messages;
 
+import org.yaml.snakeyaml.LoaderOptions;
 import org.yaml.snakeyaml.Yaml;
+import org.yaml.snakeyaml.constructor.SafeConstructor;
 
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -64,7 +66,7 @@ public final class MessageCatalog {
                     LOG.log(System.Logger.Level.WARNING, "Bundled catalog resource not found: {0}", resource);
                     continue;
                 }
-                flatten(new Yaml().load(in), "", merged);
+                flatten(yaml().load(in), "", merged);
             } catch (Exception e) {
                 LOG.log(System.Logger.Level.ERROR, "Failed to read bundled catalog " + resource, e);
             }
@@ -72,7 +74,7 @@ public final class MessageCatalog {
         layer(remoteCacheFile, merged, "remote catalog cache");
         if (overrideFile != null && Files.isReadable(overrideFile)) {
             try (InputStream in = Files.newInputStream(overrideFile)) {
-                flatten(new Yaml().load(in), "", merged); // overrides shadow defaults for the same key
+                flatten(yaml().load(in), "", merged); // overrides shadow defaults for the same key
             } catch (Exception e) {
                 // Keep the defaults rather than crash: a bad override must not blank out every message.
                 LOG.log(System.Logger.Level.ERROR, "Ignoring unreadable override file " + overrideFile, e);
@@ -120,10 +122,15 @@ public final class MessageCatalog {
             return;
         }
         try (InputStream in = Files.newInputStream(file)) {
-            flatten(new Yaml().load(in), "", merged);
+            flatten(yaml().load(in), "", merged);
         } catch (Exception e) {
             LOG.log(System.Logger.Level.ERROR, "Ignoring unreadable " + what + " " + file, e);
         }
+    }
+
+    /** Plain data only: the SnakeYAML 1.33 of Velocity would otherwise build any class the file names. */
+    static Yaml yaml() {
+        return new Yaml(new SafeConstructor(new LoaderOptions()));
     }
 
     /** Recursively flattens a parsed YAML node into {@code out} under dotted keys. */

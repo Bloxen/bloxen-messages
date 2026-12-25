@@ -1,7 +1,5 @@
 package net.bloxen.messages;
 
-import org.yaml.snakeyaml.Yaml;
-
 import java.io.InputStream;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -112,7 +110,7 @@ public final class RemoteCatalogSource {
         }
         // Parse before writing: a half-written or HTML error page must never become the catalogue.
         try {
-            Object parsed = new Yaml().load(new String(body, StandardCharsets.UTF_8));
+            Object parsed = MessageCatalog.yaml().load(new String(body, StandardCharsets.UTF_8));
             if (!(parsed instanceof Map<?, ?> map) || map.isEmpty()) {
                 LOG.log(System.Logger.Level.WARNING,
                         "Remote catalog from {0} did not parse as a non-empty YAML map; keeping the cached copy", url);
